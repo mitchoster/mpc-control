@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img"
+     aria-label="X-Touch One schematic">
+<style>
+  .xt-bg { fill: #12161c; stroke: #2a3340; stroke-width: 1.5; }
+  .xt-panel { fill: #151a21; stroke: #2a3340; stroke-width: 1.2; }
+  .xt-lcd { fill: #0d1a14; stroke: #24402c; }
+  .xt-seg { fill: #101b13; stroke: #24402c; }
+  .xt-btn { fill: #1c232c; stroke: #2a3340; }
+  .xt-btn-ghost { fill: #161b22; stroke: #263241; }
+  .xt-hs { cursor: pointer; }
+  .xt-rail { fill: #0b0e13; stroke: #2a3340; }
+  .xt-cap { fill: #2b3644; stroke: #46566a; }
+  .xt-ring { fill: none; stroke: #2f7d4f; stroke-width: 3; }
+  .xt-wheel { fill: #151a21; stroke: #46566a; stroke-width: 2; }
+  .xt-wheel-in { fill: #0b0e13; stroke: #3d4b5c; stroke-width: 1.5; }
+  .xt-txt { fill: #d7dee8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            text-anchor: middle; pointer-events: none; }
+  .xt-dim-txt { fill: #6b7887; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10px; text-anchor: middle; letter-spacing: .06em; pointer-events: none; }
+  .xt-hint { fill: #8b98a8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+             font-size: 12px; pointer-events: none; }
+  .xt-head { fill: #8b98a8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+             font-size: 10px; letter-spacing: .12em; pointer-events: none; }
+</style>
+
+<rect class="xt-bg" x="10" y="12" width="1180" height="616" rx="16"/>
+<rect class="xt-lcd" x="40" y="38" width="252" height="58" rx="6"/>
+<text class="xt-dim-txt" x="166" y="72">LCD · 7 + 7</text>
+<rect class="xt-seg" x="304" y="38" width="118" height="58" rx="6"/>
+<text class="xt-dim-txt" x="363" y="72">12 SEG</text>
+<circle class="xt-ring" cx="118" cy="170" r="44"/>
+<circle class="xt-wheel-in" cx="118" cy="170" r="26"/>
+<rect class="xt-rail" x="110" y="232" width="16" height="210" rx="6"/>
+<rect class="xt-cap" x="90" y="320" width="56" height="28" rx="5"/>
+<text class="xt-dim-txt" x="118" y="466">MOTOR FADER</text>
+<text class="xt-dim-txt" x="118" y="480">CC 70</text>
+<circle class="xt-wheel" cx="300" cy="250" r="78"/>
+<circle class="xt-wheel-in" cx="300" cy="250" r="50"/>
+<text class="xt-dim-txt" x="300" y="344">JOG · CC 88</text>
+<rect class="xt-panel" x="60" y="500" width="230" height="70" rx="10"/>
+<text class="xt-hint" x="175" y="528" style="text-anchor:middle">FOOT SWITCH</text>
+<text class="xt-dim-txt" x="175" y="548">SHIFT · CC 64</text>
+<text class="xt-head" x="440" y="44">CHANNEL</text>
+<text class="xt-head" x="440" y="112">F1 – F6</text>
+<text class="xt-head" x="440" y="180">FUNCTION</text>
+<text class="xt-head" x="440" y="248">TRANSPORT</text>
+<text class="xt-head" x="440" y="326">NAV</text>
+<text class="xt-head" x="440" y="392">ARROWS</text>
+<rect class="xt-btn" x="440" y="56" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="496.0" y="78.0" font-size="11px">BPM / TIME</text>
+<rect class="xt-hs" data-hs="hs-tapTempo" x="440" y="56" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn-ghost" x="560" y="56" width="112" height="36" rx="6"/>
+<text class="xt-dim-txt" x="616.0" y="78.0">MASTER</text>
+<rect class="xt-btn-ghost" x="680" y="56" width="112" height="36" rx="6"/>
+<text class="xt-dim-txt" x="736.0" y="78.0">SELECT</text>
+<rect class="xt-btn-ghost" x="800" y="56" width="112" height="36" rx="6"/>
+<text class="xt-dim-txt" x="856.0" y="78.0">MUTE</text>
+<rect class="xt-btn-ghost" x="920" y="56" width="112" height="36" rx="6"/>
+<text class="xt-dim-txt" x="976.0" y="78.0">SOLO</text>
+<rect class="xt-btn-ghost" x="1040" y="56" width="112" height="36" rx="6"/>
+<text class="xt-dim-txt" x="1096.0" y="78.0">REC ARM</text>
+<rect class="xt-btn" x="440" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="496.0" y="146.0" font-size="11px">F1</text>
+<rect class="xt-hs" data-hs="hs-undo" x="440" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="560" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="616.0" y="146.0" font-size="11px">F2</text>
+<rect class="xt-hs" data-hs="hs-arrange" x="560" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="680" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="736.0" y="146.0" font-size="11px">F3</text>
+<rect class="xt-hs" data-hs="hs-sampler" x="680" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="800" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="856.0" y="146.0" font-size="11px">F4</text>
+<rect class="xt-hs" data-hs="hs-sequence" x="800" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="920" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="976.0" y="146.0" font-size="11px">F5</text>
+<rect class="xt-hs" data-hs="hs-program" x="920" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="1040" y="124" width="112" height="36" rx="6"/>
+<text class="xt-txt" x="1096.0" y="146.0" font-size="11px">F6</text>
+<rect class="xt-hs" data-hs="hs-browser" x="1040" y="124" width="112" height="36" fill="transparent"/>
+<rect class="xt-btn" x="440" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="487.0" y="214.0" font-size="11px">MARKER</text>
+<rect class="xt-hs" data-hs="hs-locate" x="440" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="542" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="589.0" y="214.0" font-size="11px">NUDGE</text>
+<rect class="xt-hs" data-hs="hs-quantizeApply" x="542" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="644" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="691.0" y="214.0" font-size="11px">CYCLE</text>
+<rect class="xt-hs" data-hs="hs-loopOn" x="644" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="746" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="793.0" y="214.0" font-size="11px">DROP</text>
+<rect class="xt-hs" data-hs="hs-overdub" x="746" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="848" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="895.0" y="214.0" font-size="11px">REPLACE</text>
+<rect class="xt-hs" data-hs="hs-tcOnOff" x="848" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="950" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="997.0" y="214.0" font-size="11px">CLICK</text>
+<rect class="xt-hs" data-hs="hs-metronome" x="950" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="1052" y="192" width="94" height="36" rx="6"/>
+<text class="xt-txt" x="1099.0" y="214.0" font-size="11px">T SOLO</text>
+<rect class="xt-hs" data-hs="hs-padMute" x="1052" y="192" width="94" height="36" fill="transparent"/>
+<rect class="xt-btn" x="440" y="260" width="128" height="44" rx="6"/>
+<text class="xt-txt" x="504.0" y="286.0" font-size="11px">REW</text>
+<rect class="xt-hs" data-hs="hs-barBack" x="440" y="260" width="128" height="44" fill="transparent"/>
+<rect class="xt-btn" x="580" y="260" width="128" height="44" rx="6"/>
+<text class="xt-txt" x="644.0" y="286.0" font-size="11px">FWD</text>
+<rect class="xt-hs" data-hs="hs-barForward" x="580" y="260" width="128" height="44" fill="transparent"/>
+<rect class="xt-btn" x="720" y="260" width="128" height="44" rx="6"/>
+<text class="xt-txt" x="784.0" y="286.0" font-size="11px">STOP</text>
+<rect class="xt-hs" data-hs="hs-stop" x="720" y="260" width="128" height="44" fill="transparent"/>
+<rect class="xt-btn" x="860" y="260" width="128" height="44" rx="6"/>
+<text class="xt-txt" x="924.0" y="286.0" font-size="11px">PLAY</text>
+<rect class="xt-hs" data-hs="hs-playStart" x="860" y="260" width="128" height="44" fill="transparent"/>
+<rect class="xt-btn" x="1000" y="260" width="128" height="44" rx="6"/>
+<text class="xt-txt" x="1064.0" y="286.0" font-size="11px">REC</text>
+<rect class="xt-hs" data-hs="hs-record" x="1000" y="260" width="128" height="44" fill="transparent"/>
+<rect class="xt-btn" x="440" y="338" width="128" height="36" rx="6"/>
+<text class="xt-txt" x="504.0" y="360.0" font-size="11px">BANK &lt;</text>
+<rect class="xt-hs" data-hs="hs-trackDec" x="440" y="338" width="128" height="36" fill="transparent"/>
+<rect class="xt-btn" x="580" y="338" width="128" height="36" rx="6"/>
+<text class="xt-txt" x="644.0" y="360.0" font-size="11px">BANK &gt;</text>
+<rect class="xt-hs" data-hs="hs-trackInc" x="580" y="338" width="128" height="36" fill="transparent"/>
+<rect class="xt-btn-ghost" x="720" y="338" width="128" height="36" rx="6"/>
+<text class="xt-dim-txt" x="784.0" y="360.0">PREV</text>
+<rect class="xt-btn-ghost" x="860" y="338" width="128" height="36" rx="6"/>
+<text class="xt-dim-txt" x="924.0" y="360.0">NEXT</text>
+<rect class="xt-btn" x="735" y="404" width="90" height="36" rx="6"/>
+<text class="xt-txt" x="780.0" y="426.0" font-size="11px">UP</text>
+<rect class="xt-hs" data-hs="hs-cursorUp" x="735" y="404" width="90" height="36" fill="transparent"/>
+<rect class="xt-btn" x="630" y="448" width="90" height="36" rx="6"/>
+<text class="xt-txt" x="675.0" y="470.0" font-size="11px">LEFT</text>
+<rect class="xt-hs" data-hs="hs-cursorLeft" x="630" y="448" width="90" height="36" fill="transparent"/>
+<rect class="xt-btn-ghost" x="735" y="448" width="90" height="36" rx="6"/>
+<text class="xt-dim-txt" x="780.0" y="470.0">SHIFT</text>
+<rect class="xt-btn" x="840" y="448" width="90" height="36" rx="6"/>
+<text class="xt-txt" x="885.0" y="470.0" font-size="11px">RIGHT</text>
+<rect class="xt-hs" data-hs="hs-cursorRight" x="840" y="448" width="90" height="36" fill="transparent"/>
+<rect class="xt-btn" x="735" y="492" width="90" height="36" rx="6"/>
+<text class="xt-txt" x="780.0" y="514.0" font-size="11px">DOWN</text>
+<rect class="xt-hs" data-hs="hs-cursorDown" x="735" y="492" width="90" height="36" fill="transparent"/>
+<text class="xt-dim-txt" x="440" y="586" style="text-anchor:start">GREY = HAND-WRITTEN LUA · NOT EDITABLE HERE</text>
+</svg>

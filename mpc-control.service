@@ -1,0 +1,16 @@
+[Unit]
+Description=MPC Control - browser console for MPC controller scripts
+After=network.target
+# Not PartOf=acvs.service: this service restarts acvs from the Deploy button and must survive it.
+
+[Service]
+Type=simple
+ExecStart=/data/mpc-control/mpc-control -addr 0.0.0.0:8099
+Restart=on-failure
+RestartSec=3
+# The device has no curl/python/node; this unit is started from /run/systemd/system because / is ro.
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPC Control</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --line: #2a3340;
+    --text: #d7dee8;
+    --dim: #8b98a8;
+    --accent: #6ee7b7;
+    --accent-2: #60a5fa;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    padding: 18px 24px 12px; border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 18px; letter-spacing: .02em; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  header .meta { color: var(--dim); font-size: 12px; font-family: var(--mono); }
+  nav { display: flex; gap: 4px; padding: 12px 24px 0; flex-wrap: wrap; }
+  nav button {
+    background: transparent; border: 1px solid transparent; color: var(--dim);
+    padding: 7px 14px; border-radius: 7px 7px 0 0; cursor: pointer; font-size: 13px;
+  }
+  nav button:hover { color: var(--text); background: var(--panel); }
+  nav button.active {
+    color: var(--text); background: var(--panel); border-color: var(--line);
+    border-bottom-color: var(--panel);
+  }
+  main { padding: 0 24px 40px; }
+  section { display: none; }
+  section.active { display: block; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; margin: 16px 0;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .card .hint { color: var(--dim); font-size: 12px; margin: 0 0 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button.act {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: 13px;
+  }
+  button.act:hover { border-color: var(--accent-2); }
+  button.act.primary { background: #14532d; border-color: #1a7a44; color: #d1fae5; }
+  button.act.primary:hover { background: #166534; }
+  button.act.danger { border-color: #7f1d1d; color: #fecaca; background: #2a1215; }
+  button.act:disabled { opacity: .45; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.mono, .mono { font-family: var(--mono); font-size: 12px; }
+  tr.client-row td { background: var(--panel-2); font-weight: 600; }
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px;
+    font-family: var(--mono); border: 1px solid var(--line);
+  }
+  .badge.in { color: var(--accent-2); border-color: #1e3a5f; }
+  .badge.out { color: var(--accent); border-color: #14532d; }
+  .badge.ok { color: var(--accent); border-color: #14532d; }
+  .badge.bad { color: var(--bad); border-color: #7f1d1d; }
+  .badge.skip { color: var(--dim); }
+  textarea {
+    width: 100%; min-height: 460px; resize: vertical; background: #0b0e13; color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+    font-family: var(--mono); font-size: 12px; line-height: 1.5;
+  }
+  textarea:focus { outline: 1px solid var(--accent-2); }
+  .msg { font-family: var(--mono); font-size: 12px; margin-top: 10px; white-space: pre-wrap; }
+  .msg.ok { color: var(--accent); }
+  .msg.bad { color: var(--bad); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat .k { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat .v { font-size: 15px; margin-top: 3px; font-family: var(--mono); word-break: break-word; }
+  .stat .s { color: var(--dim); font-size: 12px; margin-top: 4px; }
+  pre.log {
+    background: #0b0e13; border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+    overflow-x: auto; font-size: 12px; margin: 0; max-height: 360px;
+  }
+  .warnbox { border-left: 3px solid var(--warn); padding: 10px 14px; background: #1f1a0d; border-radius: 6px; color: #fde68a; font-size: 13px; }
+  .copy { cursor: pointer; color: var(--accent-2); border-bottom: 1px dotted #2b4a6f; }
+  .copy:hover { color: #93c5fd; }
+  /* controller editor */
+  .ctrl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: start; }
+  @media (max-width: 1120px) { .ctrl-layout { grid-template-columns: 1fr; } }
+  .schematic {
+    overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
+    background: #0b0e13; padding: 6px;
+  }
+  .schematic svg { display: block; width: 100%; min-width: 620px; height: auto; }
+  .schematic .c1f-hs { fill: transparent; stroke: transparent; stroke-width: 2; }
+  .schematic .c1f-hs.mapped { fill: rgba(110, 231, 183, .05); }
+  .schematic .c1f-hs:hover { fill: rgba(110, 231, 183, .16); stroke: var(--accent); }
+  .schematic .c1f-hs.sel { fill: rgba(96, 165, 250, .22); stroke: var(--accent-2); stroke-width: 2.5; }
+  .schematic .xt-hs { fill: transparent; stroke: transparent; stroke-width: 2; }
+  .schematic .xt-hs.mapped { fill: rgba(110, 231, 183, .05); }
+  .schematic .xt-hs:hover { fill: rgba(110, 231, 183, .16); stroke: var(--accent); }
+  .schematic .xt-hs.sel { fill: rgba(96, 165, 250, .22); stroke: var(--accent-2); stroke-width: 2.5; }
+  /* generic hotspot states: any controller whose rects do not carry a per-controller class */
+  .schematic [data-hs].mapped { fill: rgba(110, 231, 183, .12); stroke: rgba(110, 231, 183, .42); stroke-dasharray: none; }
+  .schematic [data-hs].mapped:hover { fill: rgba(110, 231, 183, .22); }
+  .schematic [data-hs].sel { fill: rgba(96, 165, 250, .24); stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: none; }
+  #ctrl-select {
+    background: #0b0e13; color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 6px 10px; font: inherit;
+  }
+  #ctrl-select:focus { outline: 1px solid var(--accent-2); }
+  #tooltip {
+    position: fixed; z-index: 40; display: none; pointer-events: none; max-width: 300px;
+    background: #0b0e13; border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.45; color: var(--text);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 0 14px; font-size: 12px; }
+  .facts .k { color: var(--dim); }
+  .facts .v { font-family: var(--mono); word-break: break-word; }
+  .field { margin: 10px 0; }
+  .field > label {
+    display: block; color: var(--dim); font-size: 11px; text-transform: uppercase;
+    letter-spacing: .05em; margin-bottom: 4px;
+  }
+  .field select, .field input[type=text], .field input[type=number] {
+    width: 100%; background: #0b0e13; color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 7px 9px; font-size: 13px; font-family: inherit;
+  }
+  .field select:focus, .field input:focus { outline: 1px solid var(--accent-2); }
+  .checks { display: flex; gap: 14px; flex-wrap: wrap; }
+  .checks label {
+    display: flex; gap: 6px; align-items: center; color: var(--text);
+    text-transform: none; letter-spacing: 0; font-size: 13px; margin: 0;
+  }
+  .scope {
+    border-left: 3px solid var(--accent-2); background: #0d1a26; border-radius: 6px;
+    padding: 8px 10px; font-size: 12px; color: #bfdbfe; margin: 10px 0;
+  }
+  .scope.group { border-color: var(--accent); background: #0d1f18; color: #bbf7d0; }
+  .msg.dirty { color: var(--warn); }
+  .steps { margin-top: 12px; font-size: 12px; }
+  .steps div { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+  .steps .ok { color: var(--accent); }
+  .steps .bad { color: var(--bad); }
+  footer { color: var(--dim); font-size: 12px; padding: 0 24px 24px; font-family: var(--mono); }
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.legend .chip{border:1px solid #26303d;border-radius:999px;padding:4px 10px;font-size:12px;color:#9fb0c3;background:#11161d;cursor:pointer}
+.legend .chip b{color:#dbe6f3;font-weight:600}
+.legend .chip.bound{border-color:#2f6b4f;color:#8fd3ae}
+.legend .chip .count{color:#6f8296}
+.legend .chip:hover{border-color:#3d5064}
+.legend .rowhint{width:100%;color:#6f8296;font-size:12px;margin-top:4px}
+details.adv{margin-top:12px;border-top:1px solid #26303d;padding-top:8px}details.adv summary{cursor:pointer;color:#9fb0c3;padding:4px 0;font-size:13px}</style>
+</head>
+<body>
+<header>
+  <h1>MPC <span>Control</span></h1>
+  <div class="meta" id="meta">loading…</div>
+</header>
+<nav>
+  <button data-tab="ports" class="active">Ports</button>
+  <button data-tab="controller">Controller</button>
+  <button data-tab="mapping">Advanced</button>
+  <button data-tab="deploy">Deploy</button>
+  <button data-tab="status">Status</button>
+  <button data-tab="suite">Suite</button>
+</nav>
+<main>
+
+<section id="ports" class="active">
+  <div class="card">
+    <h2>ALSA sequencer ports</h2>
+    <p class="hint">Paste one of these port names into <code>input=</code> / <code>output=</code>. They are the ALSA port names, not the USB product name. Click a name to copy it.</p>
+    <div class="row"><button class="act" id="ports-reload">Reload</button><span class="msg" id="ports-msg"></span></div>
+    <div id="ports-body"></div>
+  </div>
+</section>
+
+<section id="controller">
+  <div class="ctrl-layout">
+    <div class="card">
+      <div class="panel-head">
+        <h2>Controller</h2>
+        <span class="msg" id="ctrl-msg"></span>
+      </div>
+      <div class="row" id="ctrl-toolbar">
+        <label class="hint" style="margin:0" for="ctrl-select">Controller</label>
+        <select id="ctrl-select"></select>
+        <span class="hint" id="ctrl-mode" style="margin:0"></span>
+      </div>
+      <p class="hint">Click a box to edit it. Save keeps the mapping, Deploy pushes it to the MPC.</p>
+      <div class="schematic" id="schematic"><p class="hint" style="padding:8px">loading schematic…</p></div>
+      <div class="legend" id="schematic-legend"></div>
+    </div>
+    <div class="card" id="ctrl-panel"></div>
+  </div>
+</section>
+
+<div id="tooltip"></div>
+
+<section id="mapping">
+  <div class="card">
+    <h2>Advanced — raw mapping.json (<span class="mono" id="mapping-path">…</span>)</h2>
+    <p class="hint">Edit the JSON, then <b>Save</b>. Saving validates first and keeps the previous version as <code>mapping.json.bak</code>. Nothing reaches the MPC until you press Deploy.</p>
+    <textarea id="mapping-text" spellcheck="false" placeholder="{ ... }"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="act" id="mapping-reload">Reload</button>
+      <button class="act" id="mapping-example">Load example</button>
+      <button class="act" id="mapping-validate">Validate</button>
+      <button class="act primary" id="mapping-save">Save</button>
+      <span class="msg" id="mapping-msg"></span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Action names</h2>
+    <p class="hint">The <code>action</code> value must be one of these. <code>track_send</code> and <code>selected_send</code> need <code>"arg": 1..4</code>.</p>
+    <table id="actions-table"><tbody></tbody></table>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="card">
+    <h2>Deploy the saved mapping</h2>
+    <p class="hint">Generates the Lua, signs <code>sha256(lua + salt)</code> into the <code>.ini</code>, writes both into the MPC script folder, re-reads them and only then restarts <code>acvs</code>.</p>
+    <div class="warnbox">This page deploys the generated Console 1 Fader script (<code>mapping.json</code>). The X-Touch One is deployed from its Controller tab: there only the marked button-map region is replaced, because its display, jog and motor code is hand-written. The previous file pair is kept as <code>&lt;name&gt;.lua.bak</code> / <code>.ini.bak</code> in the same folder.</div>
+    <div class="row" style="margin-top:14px">
+      <button class="act danger" id="deploy-go">Deploy to MPC</button>
+      <span class="msg" id="deploy-msg"></span>
+    </div>
+    <table id="deploy-steps" style="margin-top:16px"><tbody></tbody></table>
+  </div>
+</section>
+
+<section id="status">
+  <div class="card">
+    <h2>Status</h2>
+    <div class="row"><button class="act" id="status-reload">Refresh</button><label class="hint" style="margin:0"><input type="checkbox" id="status-auto" checked> refresh every 10 s</label><span class="msg" id="status-msg"></span></div>
+    <div class="grid" id="status-grid" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>acvs journal — MPCTDBG and “lua call failed”</h2>
+    <p class="hint">Last 20 matching lines. Empty means the script is not logging or nothing went wrong.</p>
+    <pre class="log" id="journal">…</pre>
+  </div>
+</section>
+
+<section id="suite">
+  <div class="card">
+    <h2>S49 MK2</h2>
+    <div class="row"><button class="act" id="suite-reload">Refresh</button><span class="msg" id="suite-msg"></span></div>
+    <div class="grid" id="suite-s49" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="act" id="suite-s49-start">Start</button>
+      <button class="act" id="suite-s49-stop">Stop</button>
+      <button class="act danger" id="suite-s49-restart">Restart</button>
+      <button class="act" id="suite-s49-preview">Preview (dry run)</button>
+      <span class="msg" id="suite-service-msg"></span>
+    </div>
+    <p class="hint">Start/Stop/Restart ask for confirmation, then run <code>systemctl &lt;action&gt; s49bridge</code> — the systemd unit <code>Lab/s49-mk2/launcher/install-device.sh</code> installs. Preview shows the exact command without running it. This never installs the bridge, binary or launcher folder — that is still a device-side step run once by the owner.</p>
+    <table id="suite-service-steps" style="margin-top:12px"><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Console 1 Fader</h2>
+    <div class="grid" id="suite-c1f"></div>
+  </div>
+  <div class="card">
+    <h2>Launchpad Pro</h2>
+    <div class="grid" id="suite-lp"></div>
+  </div>
+  <div class="card">
+    <h2>Role profiles</h2>
+    <p class="hint">Baked target roles (<code>Lab/controllers-suite/PLAN.md</code>) — all four live together, there is no runtime mode switch.</p>
+    <table id="suite-profiles"><tbody></tbody></table>
+  </div>
+</section>
+
+</main>
+<footer id="footer"></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let cfg = {};
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const ct = res.headers.get("content-type") || "";
+  const body = ct.includes("json") ? await res.json() : await res.text();
+  if (!res.ok) {
+    const msg = body && body.error ? body.error : (typeof body === "string" ? body : JSON.stringify(body));
+    throw new Error(msg);
+  }
+  return body;
+}
+
+// ---- tabs
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === btn.dataset.tab));
+    if (btn.dataset.tab === "status") loadStatus();
+    if (btn.dataset.tab === "ports") loadPorts();
+    if (btn.dataset.tab === "controller") loadController();
+    if (btn.dataset.tab === "mapping" && mapping) $("mapping-text").value = JSON.stringify(mapping, null, 2);
+    if (btn.dataset.tab === "suite") { loadSuite(); loadSuiteProfiles(); }
+  });
+});
+
+// ---- ports
+async function loadPorts() {
+  const msg = $("ports-msg"), body = $("ports-body");
+  msg.className = "msg"; msg.textContent = "loading…";
+  try {
+    const data = await api("/api/ports");
+    msg.textContent = data.error ? data.error : `${data.clients.length} clients · ${data.in} inputs · ${data.out} outputs`;
+    if (data.error) msg.className = "msg bad";
+    let html = `<table><thead><tr><th>Client</th><th>Port</th><th>Dir</th><th>Flags</th></tr></thead><tbody>`;
+    for (const c of data.clients) {
+      html += `<tr class="client-row"><td>${esc(c.name)}</td><td class="mono">client ${c.id}${c.kind ? " · " + esc(c.kind) : ""}</td><td></td><td class="mono">${c.in} in / ${c.out} out</td></tr>`;
+      for (const p of c.ports) {
+        const dirs = [p.in ? '<span class="badge in">in</span>' : '', p.out ? '<span class="badge out">out</span>' : ''].filter(Boolean).join(" ");
+        html += `<tr><td></td><td><span class="copy mono" data-copy="${esc(p.name)}">${esc(p.name)}</span></td><td>${dirs}</td><td class="mono">${esc(p.flags)}</td></tr>`;
+      }
+    }
+    body.innerHTML = html + "</tbody></table>";
+    body.querySelectorAll("[data-copy]").forEach(el => el.addEventListener("click", () => {
+      copyText(el.dataset.copy);
+      msg.className = "msg ok"; msg.textContent = "copied: " + el.dataset.copy;
+    }));
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+  }
+}
+$("ports-reload").addEventListener("click", loadPorts);
+
+function copyText(text) {
+  if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(() => {}); return; }
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+}
+
+// ---- mapping
+async function loadMapping() {
+  const msg = $("mapping-msg");
+  msg.className = "msg"; msg.textContent = "";
+  try {
+    const res = await fetch("/api/mapping");
+    if (res.status === 404) {
+      $("mapping-text").value = "";
+      msg.className = "msg"; msg.textContent = "no mapping.json on the device yet — load the example or paste your own, then Save.";
+      return;
+    }
+    if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+    mapping = await res.json();
+    mappingDirty = false;
+    $("mapping-text").value = JSON.stringify(mapping, null, 2);
+    msg.className = "msg"; msg.textContent = "loaded";
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+  }
+}
+$("mapping-reload").addEventListener("click", loadMapping);
+$("mapping-example").addEventListener("click", async () => {
+  const msg = $("mapping-msg");
+  try {
+    const data = await api("/api/mapping/example");
+    mapping = data; mappingDirty = true;
+    $("mapping-text").value = JSON.stringify(data, null, 2);
+    msg.className = "msg"; msg.textContent = "example loaded — edit, Validate, Save";
+  } catch (e) { msg.className = "msg bad"; msg.textContent = e.message; }
+});
+$("mapping-validate").addEventListener("click", async () => {
+  const msg = $("mapping-msg");
+  msg.className = "msg"; msg.textContent = "validating…";
+  try {
+    const out = await api("/api/mapping/validate", { method: "POST", headers: {"Content-Type": "application/json"}, body: $("mapping-text").value });
+    msg.className = "msg ok"; msg.textContent = `valid: ${out.name}, ${out.controls} control groups`;
+  } catch (e) { msg.className = "msg bad"; msg.textContent = e.message; }
+});
+$("mapping-save").addEventListener("click", async () => {
+  const msg = $("mapping-msg");
+  msg.className = "msg"; msg.textContent = "saving…";
+  try {
+    const out = await api("/api/mapping", { method: "PUT", headers: {"Content-Type": "application/json"}, body: $("mapping-text").value });
+    try { mapping = JSON.parse($("mapping-text").value); mappingDirty = false; paintHotspots(); } catch (_) {}
+    msg.className = "msg ok"; msg.textContent = `saved ${out.name} → ${out.path} (previous kept as ${out.backup})`;
+  } catch (e) { msg.className = "msg bad"; msg.textContent = e.message; }
+});
+
+async function loadActions() {
+  try {
+    const data = await api("/api/actions");
+    actions = data.actions || [];
+    $("actions-table").querySelector("tbody").innerHTML =
+      actions.map(a => `<tr><td class="mono">${esc(a.name)}</td><td>${esc(a.doc)}</td></tr>`).join("");
+  } catch (e) {}
+}
+
+// ---- deploy
+async function runDeploy(controllerID) {
+  const msg = $("deploy-msg"), table = $("deploy-steps").querySelector("tbody");
+  if (!confirm("Write and sign the script on the MPC and restart acvs now? The MPC screen goes down for a few seconds.")) return null;
+  const btn = $("deploy-go");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "deploying…"; table.innerHTML = "";
+  try {
+    const url = "/api/deploy" + (controllerID ? "?controller=" + encodeURIComponent(controllerID) : "");
+    const res = await api(url, { method: "POST" });
+    table.innerHTML = res.steps.map(stepRow).join("");
+    msg.className = "msg " + (res.ok ? "ok" : "bad");
+    msg.textContent = res.ok ? `deployed ${res.lua} — ${res.restarted ? "acvs restarted" : "restart skipped"}` : "deploy failed — see the steps above";
+    return res;
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+    let failed = { ok: false, steps: [] };
+    try {
+      const parsed = JSON.parse(e.message);
+      if (parsed.steps) { failed = parsed; table.innerHTML = parsed.steps.map(stepRow).join(""); }
+    } catch (_) {}
+    return failed;
+  } finally {
+    btn.disabled = false;
+  }
+}
+function stepRow(s) {
+  const cls = s.ok ? "ok" : (s.skipped ? "skip" : "bad");
+  const label = s.ok ? "ok" : (s.skipped ? "skipped" : "failed");
+  return `<tr><td class="mono">${esc(s.step)}</td><td><span class="badge ${cls}">${label}</span></td><td class="mono">${esc(s.detail || "")}</td></tr>`;
+}
+$("deploy-go").addEventListener("click", () => runDeploy());
+
+// ---- status
+function fmtBytes(n) {
+  if (!n && n !== 0) return "?";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let i = 0, v = n;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+  return `${v.toFixed(i ? 1 : 0)} ${units[i]}`;
+}
+function stat(k, v, s, cls) {
+  return `<div class="stat"><div class="k">${esc(k)}</div><div class="v ${cls || ""}">${esc(v)}</div>${s ? `<div class="s">${esc(s)}</div>` : ""}</div>`;
+}
+async function loadStatus() {
+  const msg = $("status-msg");
+  try {
+    const st = await api("/api/status");
+    msg.textContent = "updated " + st.time;
+    const dep = st.deployed || {};
+    const grid = [
+      stat("acvs", st.acvs, st.acvs === "active" ? "running" : (st.acvs_error || "not active"), ""),
+      stat("disk /data", st.disk.error ? "error" : fmtBytes(st.disk.free) + " free", st.disk.error || `${fmtBytes(st.disk.total)} total · ${st.disk.percent}% used`),
+      stat("filmstrips", String(st.filmstrips.files), st.filmstrips.error || (fmtBytes(st.filmstrips.bytes) + " in " + st.filmstrips.path)),
+      stat("salt", st.salt.found ? st.salt.bytes + " bytes" : "missing", st.salt.found ? st.salt.path : "deploy will refuse: " + st.salt.path),
+      stat("mapping", st.mapping.found ? fmtBytes(st.mapping.bytes) : "missing", st.mapping.note || st.mapping.path),
+      stat("deployed", dep.present ? (dep.up_to_date ? "up to date" : "needs deploy") : "not deployed", dep.detail || "", ""),
+    ];
+    $("status-grid").innerHTML = grid.join("");
+    $("journal").textContent = (st.journal && st.journal.length) ? st.journal.join("\n") : "(no matching lines)";
+    if (document.activeElement && document.activeElement.closest("section") === $("mapping")) {
+      $("mapping-path").textContent = st.mapping.path;
+    }
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+  }
+}
+$("status-reload").addEventListener("click", loadStatus);
+
+// ---- controller editor ---------------------------------------------------------------------
+// The mapping is edited here as a plain JS object and saved with the existing PUT /api/mapping.
+// Only numbers[slot] is per slot; every other field is a group field in the mapping format, and
+// the panel says so. Mirrors the rules in editor.go.
+
+let controllers = [], ctlr = null, svgText = null, mapping = null, mappingDirty = false, selected = null;
+let actions = [], learnBusy = false;
+let panelNote = { text: "", cls: "" };
+let panelStepsHTML = "";
+let draft = { type: "cc", number: "", action: "none", arg: "" };
+
+// A "region" controller (the X-Touch One) has a hand-written script; only its button map is edited.
+const isButtonMap = () => !!(ctlr && ctlr.mode === "region");
+// Every mapping call names its controller, so the two mappings can never be confused.
+const ctrlURL = (path) => path + "?controller=" + encodeURIComponent(ctlr ? ctlr.id : "c1f");
+
+function resetDraft() {
+  draft = { type: "cc", number: "", action: isButtonMap() ? "mpc_hold" : "none", arg: "" };
+}
+
+const actionInfo = (name) => actions.find(a => a.name === name) || { name: name, doc: "", arg: "" };
+const actionKind = (name) => actionInfo(name).arg || "";
+const actionObj = (v) => (v == null ? null : (typeof v === "string" ? { action: v } : v));
+const actionNameOf = (ctrl) => { const a = actionObj(ctrl && ctrl.action); return a ? a.action : ""; };
+const shiftNameOf = (ctrl) => { const a = actionObj(ctrl && ctrl.shift); return a ? a.action : ""; };
+const previousArg = (ctrl) => { const a = actionObj(ctrl && ctrl.action); return a && a.arg !== undefined ? a.arg : ""; };
+
+function ctrlById(id) {
+  if (!mapping || !Array.isArray(mapping.controls)) return null;
+  return mapping.controls.find(c => c.id === id) || null;
+}
+
+function parseArg(action, raw) {
+  const kind = actionKind(action);
+  const text = String(raw == null ? "" : raw).trim();
+  if (kind === "send") {
+    const n = parseInt(text, 10);
+    if (!(n >= 1 && n <= 4)) throw new Error(action + " takes a send number 1..4");
+    return n;
+  }
+  if (kind === "layer") {
+    if (!text) throw new Error(action + " needs a layer name");
+    return text;
+  }
+  if (kind === "text") return text ? text : undefined;
+  if (text) throw new Error(action + " takes no argument");
+  return undefined;
+}
+
+function setAction(ctrl, action, rawArg) {
+  if (!action) { delete ctrl.action; return; }
+  const arg = parseArg(action, rawArg);
+  ctrl.action = arg === undefined ? action : { action: action, arg: arg };
+}
+
+function setShift(ctrl, action, rawArg) {
+  if (!action) { delete ctrl.shift; return; }
+  const arg = parseArg(action, rawArg);
+  ctrl.shift = arg === undefined ? action : { action: action, arg: arg };
+}
+
+function markDirty() { mappingDirty = true; paintDirty(); }
+
+function paintDirty() {
+  const el = $("ctrl-dirty");
+  if (el) el.textContent = mappingDirty ? "unsaved changes" : "";
+}
+
+function ctrlMsg(text, cls) {
+  const el = $("ctrl-msg");
+  if (el) { el.className = "msg " + (cls || ""); el.textContent = text || ""; }
+}
+
+// ---- schematic -----------------------------------------------------------------------------
+
+async function loadController() {
+  const stage = $("schematic");
+  ctrlMsg("");
+  try {
+    if (!controllers.length) {
+      const data = await api("/api/controllers");
+      controllers = data.controllers || [];
+      if (!controllers.length) throw new Error("the server lists no controllers");
+      const sel = $("ctrl-select");
+      sel.innerHTML = controllers.map(c =>
+        '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>").join("");
+      sel.addEventListener("change", () => loadControllerByID(sel.value));
+    }
+    await loadControllerByID(ctlr ? ctlr.id : controllers[0].id);
+  } catch (e) {
+    stage.innerHTML = '<p class="hint" style="padding:8px">cannot load the schematic: ' + esc(e.message) + "</p>";
+  }
+}
+
+async function loadControllerByID(id) {
+  const stage = $("schematic");
+  const next = controllers.find(c => c.id === id) || controllers[0];
+  const switching = !ctlr || ctlr.id !== next.id;
+  ctlr = next;
+  mapping = null;
+  mappingDirty = false;
+  if (switching) {
+    selected = null;
+    panelNote = { text: "", cls: "" };
+    panelStepsHTML = "";
+    resetDraft();
+  }
+  $("ctrl-select").value = ctlr.id;
+  $("ctrl-mode").textContent = isButtonMap()
+    ? "button map only: " + ctlr.mapping + " → one marked region of the hand-written script"
+    : "generated script: " + ctlr.mapping;
+  stage.innerHTML = '<p class="hint" style="padding:8px">loading schematic…</p>';
+  try {
+    svgText = await (await fetch(ctlr.svg_url)).text();
+    stage.innerHTML = svgText;
+    bindSchematic();
+  } catch (e) {
+    stage.innerHTML = '<p class="hint" style="padding:8px">cannot load the schematic: ' + esc(e.message) + "</p>";
+    return;
+  }
+  if (!actions.length) await loadActions();
+  await loadEditorMapping(true);
+  paintHotspots();
+  renderLegend();
+  renderPanel();
+  paintDirty();
+}
+
+// renderLegend draws the surface's regions (pad rows, side column, top row, ...) and how much of
+// each one is bound. Clicking a chip selects its first hotspot.
+function renderLegend() {
+  const box = $("schematic-legend");
+  if (!box) return;
+  if (!ctlr || !Array.isArray(ctlr.regions) || !ctlr.regions.length) { box.innerHTML = ""; return; }
+  box.innerHTML = ctlr.regions.map(r => {
+    const spots = r.hotspots.map(id => ctlr.hotspots.find(h => h.id === id)).filter(Boolean);
+    const bound = spots.filter(h => ctrlById(h.control)).length;
+    const cls = "chip" + (bound ? " bound" : "");
+    return '<button class="' + cls + '" data-region="' + esc(r.id) + '" title="' + esc(r.note || "") + '">' +
+      "<b>" + esc(r.label) + "</b> <span class=\"count\">" + bound + "/" + spots.length + "</span></button>";
+  }).join("") + '<div class="rowhint">Rows are edited as one control: a click on any slot edits the whole row (eight numbers).</div>';
+  box.querySelectorAll("[data-region]").forEach(el => {
+    el.addEventListener("click", () => {
+      const r = ctlr.regions.find(x => x.id === el.dataset.region);
+      if (!r || !r.hotspots.length) return;
+      const hs = ctlr.hotspots.find(h => h.id === r.hotspots[0]);
+      if (hs) selectHotspot(hs);
+    });
+  });
+}
+
+function bindSchematic() {
+  document.querySelectorAll("#schematic [data-hs]").forEach(el => {
+    const hs = ctlr.hotspots.find(h => h.id === el.dataset.hs);
+    if (!hs) return;
+    el.addEventListener("click", () => selectHotspot(hs));
+    el.addEventListener("mousemove", ev => showTip(ev, hs));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function selectHotspot(hs) {
+  selected = hs;
+  panelNote = { text: "", cls: "" };
+  panelStepsHTML = "";
+  resetDraft();
+  // a row of pads/notes is a note control; the type select would otherwise default to cc
+  if (hs.row) draft.type = "note";
+  paintHotspots();
+  renderPanel();
+  if (window.innerWidth < 1120) $("ctrl-panel").scrollIntoView({ block: "nearest" });
+}
+
+function paintHotspots() {
+  if (!ctlr) return;
+  document.querySelectorAll("#schematic [data-hs]").forEach(el => {
+    const hs = ctlr.hotspots.find(h => h.id === el.dataset.hs);
+    el.classList.toggle("sel", !!(selected && hs && selected.id === hs.id));
+    el.classList.toggle("mapped", !!(hs && ctrlById(hs.control)));
+  });
+}
+
+function showTip(ev, hs) {
+  const ctrl = ctrlById(hs.control);
+  const num = ctrl && Array.isArray(ctrl.numbers) ? ctrl.numbers[hs.index - 1] : undefined;
+  const head = hs.label + " · " + hs.control + "[" + hs.index + "]";
+  const line = ctrl
+    ? ctrl.type + " " + (num === undefined ? "?" : num) + " · " + (actionNameOf(ctrl) || "no action")
+    : "not in the mapping yet — click to create " + (hs.row ? "the whole row" : "it");
+  const tipHead = esc(head) + (hs.rowLabel ? "<br>" + esc(hs.rowLabel) : "");
+  const tip = $("tooltip");
+  tip.innerHTML = "<b>" + tipHead + "</b><br>" + esc(line);
+  tip.style.display = "block";
+  const pad = 12, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+
+function hideTip() { $("tooltip").style.display = "none"; }
+
+// ---- editor panel --------------------------------------------------------------------------
+
+function setPanelMsg(text, cls) {
+  panelNote = { text: text || "", cls: cls || "" };
+  const el = $("panel-msg");
+  if (el) { el.className = "msg " + panelNote.cls; el.textContent = panelNote.text; }
+}
+
+function actionOptions(current, withNone) {
+  const none = withNone ? '<option value=""' + (current ? "" : " selected") + ">(none)</option>" : "";
+  return none + actions.map(a => {
+    const sel = a.name === current ? " selected" : "";
+    return '<option value="' + esc(a.name) + '"' + sel + ' title="' + esc(a.doc) + '">' + esc(a.name) + "</option>";
+  }).join("");
+}
+
+function argField(field, action, value, label) {
+  const kind = actionKind(action);
+  if (!kind) return "";
+  if (kind === "layer") {
+    const choices = actionInfo(action).choices || ["volume", "send1", "send2", "send3"];
+    const opts = choices.map(c => '<option value="' + esc(c) + '"' + (String(value) === c ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+    const extra = value && choices.indexOf(String(value)) < 0
+      ? '<option value="' + esc(value) + '" selected>' + esc(value) + " (custom)</option>" : "";
+    return '<div class="field"><label>' + esc(label) + " — layer</label>" +
+      '<select data-field="' + field + '" data-rerender="1">' + opts + extra + "</select></div>";
+  }
+  if (kind === "send") {
+    const opts = [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (Number(value) === n ? " selected" : "") + ">" + n + "</option>").join("");
+    return '<div class="field"><label>' + esc(label) + " — send 1..4</label>" +
+      '<select data-field="' + field + '" data-rerender="1">' + opts + "</select></div>";
+  }
+  return '<div class="field"><label>' + esc(label) + "</label>" +
+    '<input type="text" data-field="' + field + '" value="' + esc(value == null ? "" : value) + '" placeholder="controlSurface name, e.g. undo"></div>';
+}
+
+function renderPanel() {
+  const panel = $("ctrl-panel");
+  paintHotspots();
+  let html;
+  if (!mapping) {
+    html = "<h2>Editor</h2>" +
+      '<p class="hint">No mapping is saved for ' + esc(ctlr ? ctlr.name : "this controller") +
+      " yet. Load the reference mapping, edit it here, then Save.</p>" +
+      '<div class="row"><button class="act" data-act="load-example">Load the reference mapping</button></div>';
+  } else if (!selected) {
+    html = "<h2>Editor</h2>" +
+      '<p class="hint">Click a control on the schematic. Hover a box to see what it is bound to.</p>' +
+      '<div class="facts">' +
+      '<span class="k">mapping</span><span class="v">' + esc(mapping.name || "?") + "</span>" +
+      '<span class="k">controls</span><span class="v">' + ((mapping.controls || []).length) + " groups</span>" +
+      '<span class="k">state</span><span class="v" id="ctrl-dirty">' + (mappingDirty ? "unsaved changes" : "") + "</span>" +
+      "</div>" +
+      '<p class="hint">Tinted boxes already exist in the mapping. The others can be created from here.</p>';
+  } else {
+    html = panelBody();
+  }
+  // the message line (learn countdown, errors) belongs at the TOP: the panel is long enough that a
+  // notice at the bottom is off-screen on a phone, which made "Learn" look like it did nothing
+  panel.innerHTML = '<div class="msg ' + panelNote.cls + '" id="panel-msg">' + esc(panelNote.text) + "</div>" +
+    html + panelStepsHTML;
+  wirePanel();
+}
+
+function panelBody() {
+  const hs = selected;
+  const ctrl = ctrlById(hs.control);
+  const slots = ctrl && Array.isArray(ctrl.numbers) ? ctrl.numbers.length : 0;
+  const num = slots ? ctrl.numbers[hs.index - 1] : undefined;
+  const currentAction = actionNameOf(ctrl);
+  const currentShift = shiftNameOf(ctrl);
+  const action = actionObj(ctrl && ctrl.action);
+  const shift = actionObj(ctrl && ctrl.shift);
+
+  let html = '<div class="panel-head"><h2>' + esc(hs.label) + "</h2>" +
+    '<button class="act" data-act="unselect" title="close">×</button></div>' +
+    '<div class="facts">' +
+    '<span class="k">control</span><span class="v">' + esc(hs.control) + "</span>" +
+    '<span class="k">slot</span><span class="v">' + hs.index + (slots ? " of " + slots : "") + "</span>" +
+    (hs.rowLabel ? '<span class="k">row</span><span class="v">' + esc(hs.rowLabel) + "</span>" : "") +
+    '<span class="k">in mapping</span><span class="v">' + (ctrl ? "yes" : "no") + "</span>" +
+    (ctrl ? '<span class="k">type</span><span class="v">' + esc(ctrl.type) + "</span>" : "") +
+    (ctrl ? '<span class="k">group action</span><span class="v">' + esc(currentAction || "—") + "</span>" : "") +
+    "</div>";
+
+  if (!ctrl) return html + newControlBody(hs);
+  if (isButtonMap()) return html + buttonMapBody(ctrl);
+
+  html += slots > 1
+    ? '<div class="scope group"><b>Group field.</b> Action, shift, flags, feedback and LED apply to all ' +
+      slots + ' “' + esc(hs.control) + "” slots. Only the number below is per slot.</div>"
+    : '<div class="scope"><b>Single-slot control.</b> Everything here applies to this one control.</div>';
+
+  html += '<div class="field"><label>' + (slots > 1 ? "Number for slot " + hs.index + " of " + slots : "MIDI number") + "</label>" +
+    '<div class="row" style="flex-wrap:nowrap">' +
+    '<input type="number" data-field="number" min="0" max="127" value="' + (num === undefined ? "" : num) + '" style="flex:1">' +
+    '<button class="act" data-act="learn"' + (learnBusy ? " disabled" : "") + ">Learn</button></div>" +
+    '<p class="hint" style="margin:6px 0 0">Learn swaps in a probe script for 20 s, waits for one gesture, then restores your mapping.</p></div>';
+
+  const trigger = ctrl.press_only ? "press" : "switch";
+  html += '<div class="field"><label>Action (group)</label>' +
+    '<select data-field="action" data-rerender="1">' + actionOptions(currentAction, false) + "</select></div>";
+  html += argField("arg", currentAction, action ? action.arg : "", "Argument");
+
+  html += '<div class="field"><label>Trigger (group)</label><select data-field="trigger">' +
+    '<option value="switch"' + (trigger === "switch" ? " selected" : "") + ">switch: press and release are two states</option>" +
+    '<option value="press"' + (trigger === "press" ? " selected" : "") + ">press only: momentary (most buttons)</option>" +
+    "</select></div>";
+
+  html += '<details class="adv"><summary>Advanced: shift action, LED, feedback</summary>';
+  html += '<div class="field"><label>Shift action (group)</label>' +
+    '<select data-field="shift" data-rerender="1">' + actionOptions(currentShift, true) + "</select></div>";
+  html += argField("shift-arg", currentShift, shift ? shift.arg : "", "Shift argument");
+
+  const feedback = ctrl.feedback ? ctrl.feedback.type : "none";
+  html += '<div class="field"><label>Feedback (group)</label><select data-field="feedback">' +
+    ["none", "cc", "note"].map(v => '<option value="' + v + '"' + (feedback === v ? " selected" : "") + ">" + v + "</option>").join("") +
+    "</select></div>";
+
+  const ledState = ctrl.led && ctrl.led.state ? ctrl.led.state : "none";
+  html += '<div class="field"><label>LED state (group)</label><select data-field="led" data-rerender="1">' +
+    ["none", "mute", "solo", "recarm", "shift", "always", "never"]
+      .map(v => '<option value="' + v + '"' + (ledState === v ? " selected" : "") + ">" + v + "</option>").join("") +
+    "</select></div>";
+  if (ctrl.led) {
+    const ledNums = Array.isArray(ctrl.led.numbers) ? ctrl.led.numbers.join(", ") : "";
+    html += '<div class="field"><label>LED numbers (group)</label>' +
+      '<input type="text" data-field="led-numbers" value="' + esc(ledNums) + '" placeholder="empty = the control\'s own numbers"></div>';
+  }
+  html += "</details>";
+
+  html += actionButtons();
+  return html;
+}
+
+// actionButtons is the Save/Deploy/Revert row shared by every panel shape.
+function actionButtons() {
+  return '<div class="row" style="margin-top:14px">' +
+    '<button class="act primary" data-act="save">Save</button>' +
+    '<button class="act danger" data-act="deploy">Deploy</button>' +
+    '<button class="act" data-act="revert">Revert</button>' +
+    '<span class="msg" id="ctrl-dirty">' + (mappingDirty ? "unsaved changes" : "") + "</span></div>";
+}
+
+// buttonMapBody is the whole editor for a "region" controller: one CC and one MPC control per
+// button, because that is all the ACTION table can express. The hand-written parts are named so
+// nobody expects to find them here.
+function buttonMapBody(ctrl) {
+  const num = ctrl.numbers[selected.index - 1];
+  const arg = previousArg(ctrl);
+  return '<div class="scope"><b>Button map only.</b> Deploy replaces one marked ACTION table in ' +
+    esc(ctlr.name) + "&#39;s script. The LCD, 12-segment display, motor fader, jog wheel and shift " +
+    "source (CC 32/64) are hand-written and are never touched.</div>" +
+    '<div class="field"><label>Button CC</label>' +
+    '<input type="number" data-field="number" min="0" max="127" value="' + (num === undefined ? "" : num) + '"></div>' +
+    '<div class="field"><label>MPC control (controlSurface name)</label>' +
+    '<input type="text" data-field="arg" value="' + esc(arg) + '" placeholder="e.g. undo"></div>' +
+    '<div class="facts"><span class="k">action</span><span class="v">mpc_hold</span>' +
+    '<span class="k">group</span><span class="v">' + esc(ctrl.id) + "[" + selected.index + "]</span></div>" +
+    actionButtons();
+}
+
+function newControlBody(hs) {
+  if (isButtonMap()) {
+    return '<div class="scope">This box is drawn on the schematic, but the mapping has no control “' +
+      esc(hs.control) + '” yet. Give it its CC and MPC control name, then add it.</div>' +
+      '<div class="field"><label>Button CC</label><input type="number" data-field="new-number" min="0" max="127" value="' +
+      esc(draft.number) + '"></div>' +
+      '<div class="field"><label>MPC control (controlSurface name)</label>' +
+      '<input type="text" data-field="new-arg" value="' + esc(draft.arg) + '" placeholder="e.g. undo"></div>' +
+      '<div class="row"><button class="act primary" data-act="add-control">Add to mapping</button></div>';
+  }
+  if (hs.row && Array.isArray(hs.rowNumbers) && hs.rowNumbers.length > 1) {
+    return '<div class="scope group"><b>Row control.</b> “' + esc(hs.row) + '” is not in the mapping yet. ' +
+      'Add it once with all ' + hs.rowNumbers.length + ' numbers (' + hs.rowNumbers[0] + '–' +
+      hs.rowNumbers[hs.rowNumbers.length - 1] + ') and one action — every pad in the row then follows ' +
+      'the same action, slot by slot, like the faders of the C1F.</div>' +
+      '<div class="facts"><span class="k">numbers</span><span class="v">' + esc(hs.rowNumbers.join(", ")) + '</span></div>' +
+      '<div class="field"><label>Type</label><select data-field="new-type" data-rerender="1">' +
+      '<option value="note"' + (draft.type !== "cc" ? " selected" : "") + ">note</option>" +
+      '<option value="cc"' + (draft.type === "cc" ? " selected" : "") + ">cc</option></select></div>" +
+      '<div class="field"><label>Action</label><select data-field="new-action" data-rerender="1">' +
+      actionOptions(draft.action, false) + "</select></div>" +
+      argField("new-arg", draft.action, draft.arg, "Argument") +
+      '<div class="row"><button class="act primary" data-act="add-control">Add the row to the mapping</button></div>';
+  }
+  return '<div class="scope">This box is drawn on the schematic, but the mapping has no control “' +
+    esc(hs.control) + '” yet. Give it a number (Learn is the quick way) and an action, then add it.</div>' +
+    '<div class="field"><label>Type</label><select data-field="new-type" data-rerender="1">' +
+    '<option value="cc"' + (draft.type === "cc" ? " selected" : "") + ">cc</option>" +
+    '<option value="note"' + (draft.type === "note" ? " selected" : "") + ">note</option></select></div>" +
+    '<div class="field"><label>Number</label><div class="row" style="flex-wrap:nowrap">' +
+    '<input type="number" data-field="new-number" min="0" max="127" value="' + esc(draft.number) + '" style="flex:1">' +
+    '<button class="act" data-act="learn"' + (learnBusy ? " disabled" : "") + ">Learn</button></div></div>" +
+    '<div class="field"><label>Action</label><select data-field="new-action" data-rerender="1">' +
+    actionOptions(draft.action, false) + "</select></div>" +
+    argField("new-arg", draft.action, draft.arg, "Argument") +
+    '<div class="row"><button class="act primary" data-act="add-control">Add to mapping</button></div>';
+}
+
+function wirePanel() {
+  $("ctrl-panel").querySelectorAll("[data-act]").forEach(btn => {
+    btn.addEventListener("click", () => panelAction(btn.dataset.act));
+  });
+  $("ctrl-panel").querySelectorAll("[data-field]").forEach(el => {
+    const structural = el.tagName === "SELECT" || el.type === "checkbox";
+    el.addEventListener(structural ? "change" : "input", () => panelField(el));
+  });
+}
+
+function panelField(el) {
+  const field = el.dataset.field;
+  const ctrl = selected ? ctrlById(selected.control) : null;
+  try {
+    if (!ctrl) { draftField(field, el); }
+    else applyField(ctrl, field, el);
+    markDirty();
+    if (el.dataset.rerender === "1") renderPanel();
+    else setPanelMsg("");
+  } catch (e) {
+    setPanelMsg(e.message, "bad");
+    renderPanel();
+  }
+}
+
+function draftField(field, el) {
+  switch (field) {
+    case "new-type": draft.type = el.value; break;
+    case "new-number": draft.number = el.value; break;
+    case "new-action":
+      draft.action = el.value;
+      draft.arg = actionKind(el.value) === "send" ? 1 : (actionKind(el.value) === "layer" ? "volume" : "");
+      break;
+    case "new-arg": draft.arg = el.value; break;
+    default: throw new Error("this field belongs to a mapped control");
+  }
+}
+
+function applyField(ctrl, field, el) {
+  switch (field) {
+    case "number": {
+      if (String(el.value).trim() === "") return; // mid-edit, not an error
+      const n = parseInt(el.value, 10);
+      if (!(n >= 0 && n <= 127)) throw new Error("MIDI number must be 0..127");
+      if (!Array.isArray(ctrl.numbers)) throw new Error("this control has no numbers list");
+      ctrl.numbers[selected.index - 1] = n;
+      break;
+    }
+    case "action": {
+      const kind = actionKind(el.value);
+      const keep = previousArg(ctrl);
+      const raw = kind === "send" ? (Number(keep) >= 1 && Number(keep) <= 4 ? keep : 1)
+        : kind === "layer" ? (keep || "volume")
+          : kind === "text" ? (keep || "") : "";
+      setAction(ctrl, el.value, raw);
+      break;
+    }
+    case "arg": setAction(ctrl, actionNameOf(ctrl), el.value); break;
+    case "shift": {
+      const kind = actionKind(el.value);
+      const keep = actionObj(ctrl.shift) ? actionObj(ctrl.shift).arg : "";
+      const raw = kind === "send" ? (Number(keep) >= 1 && Number(keep) <= 4 ? keep : 1)
+        : kind === "layer" ? (keep || "volume")
+          : kind === "text" ? (keep || "") : "";
+      setShift(ctrl, el.value, raw);
+      break;
+    }
+    case "shift-arg": setShift(ctrl, shiftNameOf(ctrl), el.value); break;
+    case "trigger":
+      if (el.value === "press") { ctrl.press_only = true; delete ctrl.edge; }
+      else { ctrl.edge = true; delete ctrl.press_only; }
+      break;
+    case "edge": case "press_only": case "gated":
+      if (el.checked) ctrl[field] = true; else delete ctrl[field];
+      break;
+    case "feedback":
+      if (el.value === "none") delete ctrl.feedback;
+      else ctrl.feedback = { type: el.value };
+      break;
+    case "led":
+      if (el.value === "none") delete ctrl.led;
+      else {
+        ctrl.led = ctrl.led || {};
+        ctrl.led.state = el.value;
+        if (!ctrl.led.type) ctrl.led.type = ctrl.type;
+      }
+      break;
+    case "led-numbers": {
+      if (!ctrl.led) throw new Error("set an LED state first");
+      const nums = el.value.split(/[,\s]+/).filter(Boolean).map(v => parseInt(v, 10));
+      if (nums.some(n => !(n >= 0 && n <= 127))) throw new Error("LED numbers must be 0..127");
+      if (nums.length === 0) delete ctrl.led.numbers; else ctrl.led.numbers = nums;
+      break;
+    }
+    default: throw new Error("unknown field " + field);
+  }
+}
+
+async function panelAction(act) {
+  try {
+    if (act === "unselect") { selected = null; panelNote = { text: "", cls: "" }; panelStepsHTML = ""; paintHotspots(); renderPanel(); return; }
+    if (act === "save") return await saveEditor();
+    if (act === "deploy") return await deployFromPanel();
+    if (act === "revert") { await loadEditorMapping(true); panelStepsHTML = ""; setPanelMsg("reloaded from disk", ""); renderPanel(); return; }
+    if (act === "load-example") {
+      const data = await api(ctrlURL("/api/mapping/example"));
+      mapping = data; mappingDirty = true;
+      $("mapping-text").value = JSON.stringify(mapping, null, 2);
+      setPanelMsg("reference mapping loaded into the editor — edit, then Save", "");
+      paintHotspots(); renderPanel();
+      return;
+    }
+    if (act === "add-control") return addControlFromDraft();
+    if (act === "learn") return await learnNumber();
+  } catch (e) {
+    setPanelMsg(e.message, "bad");
+    renderPanel();
+  }
+}
+
+function addControlFromDraft() {
+  const isRow = selected && selected.row && Array.isArray(selected.rowNumbers) &&
+    selected.rowNumbers.length > 1 && !isButtonMap();
+  const id = isRow ? selected.row : selected.control;
+  if (ctrlById(id)) throw new Error(id + " is already in the mapping");
+  let numbers;
+  if (isRow) {
+    numbers = selected.rowNumbers.slice();
+  } else {
+    const num = parseInt(draft.number, 10);
+    if (!(num >= 0 && num <= 127)) throw new Error("give the control a MIDI number first (0..127)");
+    numbers = [num];
+  }
+  const action = isButtonMap() ? "mpc_hold" : (draft.action || "none");
+  const rawArg = isButtonMap() ? (String(draft.arg || "").trim() || id) : draft.arg;
+  const arg = parseArg(action, rawArg);
+  if (!Array.isArray(mapping.controls)) mapping.controls = [];
+  mapping.controls.push({
+    id: id,
+    type: isButtonMap() ? "cc" : (isRow ? (draft.type || "note") : draft.type),
+    numbers: numbers,
+    action: arg === undefined ? action : { action: action, arg: arg },
+  });
+  markDirty();
+  setPanelMsg("added " + id + " (" + numbers.length + " number" + (numbers.length > 1 ? "s" : "") +
+    ") to the mapping — press Save", "ok");
+  renderLegend();
+  renderPanel();
+}
+
+async function learnNumber() {
+  if (learnBusy) return;
+  learnBusy = true;
+  let left = 20;
+  const tick = () => setPanelMsg("swapping in the learn probe — touch exactly ONE control now (" + left + " s)", "");
+  tick();
+  renderPanel();
+  const countdown = setInterval(() => { left = Math.max(0, left - 1); tick(); }, 1000);
+  try {
+    const res = await fetch("/api/learn", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ control: selected.control, index: selected.index, controller: ctlr.id }),
+    });
+    const data = await res.json();
+    panelStepsHTML = renderSteps(data.steps || []);
+    if (!data.ok) throw new Error(data.error || "learn failed");
+    const ctrl = ctrlById(selected.control);
+    if (ctrl) {
+      if (!Array.isArray(ctrl.numbers)) ctrl.numbers = [];
+      ctrl.numbers[selected.index - 1] = data.cc;
+    } else {
+      draft.number = String(data.cc);
+      if (data.kind) draft.type = data.kind;
+    }
+    markDirty();
+    setPanelMsg("learned " + data.kind + " " + data.cc + " (value " + data.value +
+      ", channel " + data.channel + ", " + data.elapsed_ms + " ms) — press Save", "ok");
+  } catch (e) {
+    setPanelMsg(e.message, "bad");
+  } finally {
+    clearInterval(countdown);
+    learnBusy = false;
+    renderPanel();
+  }
+}
+
+function renderSteps(steps) {
+  if (!steps.length) return "";
+  return '<div class="steps">' + steps.map(s => {
+    const cls = s.ok ? "ok" : (s.skipped ? "" : "bad");
+    const label = s.ok ? "ok" : (s.skipped ? "skipped" : "failed");
+    return '<div><span class="' + cls + '">' + label + '</span><span class="mono">' + esc(s.step) +
+      "</span><span class=\"mono\">" + esc(s.detail || "") + "</span></div>";
+  }).join("") + "</div>";
+}
+
+async function saveEditor() {
+  if (!mapping) return;
+  setPanelMsg("saving…", "");
+  try {
+    const out = await api(ctrlURL("/api/mapping"), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(mapping, null, 2),
+    });
+    mappingDirty = false;
+    $("mapping-text").value = JSON.stringify(mapping, null, 2);
+    loadStatus();
+    setPanelMsg("saved " + out.name + " — previous version kept as mapping.json.bak", "ok");
+  } catch (e) {
+    setPanelMsg(e.message, "bad");
+  }
+  renderPanel();
+}
+
+async function deployFromPanel() {
+  if (mappingDirty) {
+    setPanelMsg("save first — Deploy writes mapping.json from disk, not from this panel", "bad");
+    renderPanel();
+    return;
+  }
+  const res = await runDeploy(ctlr ? ctlr.id : "");
+  if (!res) return;
+  setPanelMsg(res.ok
+    ? "deployed " + res.lua + " — " + (res.restarted ? "acvs restarted" : "restart skipped")
+    : "deploy failed — see the Deploy tab", res.ok ? "ok" : "bad");
+  renderPanel();
+}
+
+async function loadEditorMapping(force) {
+  if (mapping && !force) return;
+  try {
+    const res = await fetch(ctrlURL("/api/mapping"));
+    if (res.status === 404) { mapping = null; mappingDirty = false; return; }
+    if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+    mapping = await res.json();
+    mappingDirty = false;
+  } catch (e) {
+    ctrlMsg("cannot read the mapping: " + e.message, "bad");
+  }
+}
+
+// ---- suite
+function alsaValue(a) {
+  if (!a) return ["?", ""];
+  return [a.present ? "up" : "down", a.present ? (a.client || "") + (a.port ? " / " + a.port : "") : ""];
+}
+async function loadSuite() {
+  const msg = $("suite-msg");
+  msg.className = "msg"; msg.textContent = "loading…";
+  try {
+    const st = await api("/api/suite/status");
+    msg.textContent = "updated " + st.time;
+    const s49 = st.s49, c1f = st.c1f, lp = st.lp;
+    const [s49alsa, s49alsaSub] = alsaValue(s49.alsa);
+    $("suite-s49").innerHTML = [
+      stat("ALSA port", s49alsa, s49alsaSub, s49.alsa.present ? "running" : "bad"),
+      stat("bridge process", s49.bridge_running ? "running (pid " + s49.bridge_pid + ")" : "not running", s49.bridge_binary, s49.bridge_running ? "running" : ""),
+      stat("systemd service", s49.service_active, s49.service_active_error || ("unit: " + s49.service), s49.service_active === "active" ? "running" : ""),
+      stat("autostart (is-enabled)", s49.service_enabled, s49.service_enabled_error || "", ""),
+      stat("launcher folder", s49.launcher_present ? "present" : "missing", s49.launcher_dir, s49.launcher_present ? "running" : ""),
+      stat("device scripts", String((s49.device_scripts || []).length), (s49.device_scripts || []).join(", ") || s49.note || "", ""),
+    ].join("");
+    const [c1falsa, c1falsaSub] = alsaValue(c1f.alsa);
+    const dep = c1f.deployed || {};
+    $("suite-c1f").innerHTML = [
+      stat("ALSA port", c1falsa, c1falsaSub, c1f.alsa.present ? "running" : "bad"),
+      stat("deployed script", dep.present ? (dep.up_to_date ? "up to date" : "needs deploy") : "not deployed", dep.detail || "", ""),
+    ].join("");
+    const [lpalsa, lpalsaSub] = alsaValue(lp.alsa);
+    $("suite-lp").innerHTML = [
+      stat("ALSA port", lpalsa, lpalsaSub, lp.alsa.present ? "running" : "bad"),
+      stat("device scripts", String((lp.device_scripts || []).length), (lp.device_scripts || []).join(", ") || lp.note || "", ""),
+    ].join("");
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+  }
+}
+$("suite-reload").addEventListener("click", loadSuite);
+
+async function loadSuiteProfiles() {
+  try {
+    const data = await api("/api/suite/profiles");
+    $("suite-profiles").querySelector("tbody").innerHTML = (data.profiles || []).map(p =>
+      `<tr><td class="mono">${esc(p.name)}</td><td>${esc(p.role)}${p.note ? ` <span class="hint">(${esc(p.note)})</span>` : ""}</td></tr>`
+    ).join("");
+  } catch (e) {}
+}
+
+async function suiteService(action, confirmFirst) {
+  const msg = $("suite-service-msg"), table = $("suite-service-steps").querySelector("tbody");
+  if (confirmFirst && !confirm(`${action} the S49 bridge systemd service on the MPC now?`)) return;
+  msg.className = "msg"; msg.textContent = action + "…"; table.innerHTML = "";
+  try {
+    const res = await api("/api/suite/s49/service", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ action, confirm: !!confirmFirst }),
+    });
+    table.innerHTML = res.steps.map(stepRow).join("");
+    msg.className = "msg " + (res.ok ? "ok" : "bad");
+    msg.textContent = res.dry_run ? "dry run — nothing changed: " + res.command : (res.ok ? "done: " + res.command : "failed — see steps above");
+    if (!res.dry_run) loadSuite();
+  } catch (e) {
+    msg.className = "msg bad"; msg.textContent = e.message;
+  }
+}
+$("suite-s49-start").addEventListener("click", () => suiteService("start", true));
+$("suite-s49-stop").addEventListener("click", () => suiteService("stop", true));
+$("suite-s49-restart").addEventListener("click", () => suiteService("restart", true));
+$("suite-s49-preview").addEventListener("click", () => suiteService("restart", false));
+
+// ---- boot
+(async function boot() {
+  try {
+    cfg = await api("/api/config");
+    $("meta").textContent = `${cfg.version} · ${cfg.hostname} · auth ${cfg.auth ? "on" : "off"} · restart: ${cfg.restart || "disabled"}`;
+    $("mapping-path").textContent = cfg.mapping;
+    $("footer").textContent = `config ${cfg.config_dir} · scripts ${cfg.device_dir} · ${cfg.seq_clients}`;
+  } catch (e) {
+    $("meta").textContent = "cannot reach the API: " + e.message;
+  }
+  loadPorts();
+  loadActions();
+  loadMapping();
+  let timer = null;
+  const auto = () => {
+    clearInterval(timer);
+    if ($("status-auto").checked) timer = setInterval(() => {
+      if ($("status").classList.contains("active")) loadStatus();
+    }, 10000);
+  };
+  $("status-auto").addEventListener("change", auto);
+  auto();
+})();
+</script>
+</body>
+</html>

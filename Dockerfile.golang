@@ -1,0 +1,22 @@
+# Build recipe for the static armv7 binary, if you prefer plain docker over build.sh:
+#
+#   docker build -f Dockerfile.golang -t mpc-control:armv7 .
+#   docker create --name mpc-control-tmp mpc-control:armv7
+#   docker cp mpc-control-tmp:/mpc-control dist/mpc-control-armv7
+#   docker rm mpc-control-tmp
+#
+# The result is a CGO-free ELF32 ARM executable that runs on the MPC Live II (armv7l, kernel 6.18)
+# with no libc interpreter inside the image.
+FROM golang:1.23-alpine AS build
+WORKDIR /src
+COPY go.mod ./
+COPY *.go ./
+COPY engine.lua ./
+COPY web ./web
+COPY controllers ./controllers
+COPY testdata ./testdata
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 \
+    go build -trimpath -ldflags "-s -w" -o /mpc-control .
+
+FROM scratch
+COPY --from=build /mpc-control /mpc-control

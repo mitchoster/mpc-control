@@ -1,0 +1,286 @@
+{
+  "name": "XTouchOne",
+  "device": "X-Touch One",
+  "manufacturer": "Behringer",
+  "input": "X-Touch One",
+  "output": "X-Touch One",
+  "channel": 0,
+  "comment": "X-Touch One button map only: one mpc_hold control per button CC from the script's ACTION table. The LCD SysEx, the 12-segment display, the motor fader (FADER_CC 70), the jog wheel (JOG_CC 88), the shift source (SHIFT_CCS 32/64) and the hand-written MUTE/SOLO/RECARM/SELECT/MASTER/PRESET/SCRUB cases stay in XTouchOne.lua and are not editable here.",
+  "controls": [
+    {
+      "id": "tapTempo",
+      "type": "cc",
+      "numbers": [
+        1
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "tapTempo"
+      }
+    },
+    {
+      "id": "undo",
+      "type": "cc",
+      "numbers": [
+        7
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "undo"
+      }
+    },
+    {
+      "id": "arrange",
+      "type": "cc",
+      "numbers": [
+        8
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "arrange"
+      }
+    },
+    {
+      "id": "sampler",
+      "type": "cc",
+      "numbers": [
+        9
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "sampler"
+      }
+    },
+    {
+      "id": "sequence",
+      "type": "cc",
+      "numbers": [
+        10
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "sequence"
+      }
+    },
+    {
+      "id": "program",
+      "type": "cc",
+      "numbers": [
+        11
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "program"
+      }
+    },
+    {
+      "id": "browser",
+      "type": "cc",
+      "numbers": [
+        12
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "browser"
+      }
+    },
+    {
+      "id": "locate",
+      "type": "cc",
+      "numbers": [
+        13
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "locate"
+      }
+    },
+    {
+      "id": "quantizeApply",
+      "type": "cc",
+      "numbers": [
+        14
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "quantizeApply"
+      }
+    },
+    {
+      "id": "loopOn",
+      "type": "cc",
+      "numbers": [
+        15
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "loopOn"
+      }
+    },
+    {
+      "id": "overdub",
+      "type": "cc",
+      "numbers": [
+        16
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "overdub"
+      }
+    },
+    {
+      "id": "tcOnOff",
+      "type": "cc",
+      "numbers": [
+        17
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "tcOnOff"
+      }
+    },
+    {
+      "id": "metronome",
+      "type": "cc",
+      "numbers": [
+        18
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "metronome"
+      }
+    },
+    {
+      "id": "padMute",
+      "type": "cc",
+      "numbers": [
+        19
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "padMute"
+      }
+    },
+    {
+      "id": "barBack",
+      "type": "cc",
+      "numbers": [
+        20
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "barBack"
+      }
+    },
+    {
+      "id": "barForward",
+      "type": "cc",
+      "numbers": [
+        21
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "barForward"
+      }
+    },
+    {
+      "id": "stop",
+      "type": "cc",
+      "numbers": [
+        22
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "stop"
+      }
+    },
+    {
+      "id": "playStart",
+      "type": "cc",
+      "numbers": [
+        23
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "playStart"
+      }
+    },
+    {
+      "id": "record",
+      "type": "cc",
+      "numbers": [
+        24
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "record"
+      }
+    },
+    {
+      "id": "trackDec",
+      "type": "cc",
+      "numbers": [
+        25
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "trackDec"
+      }
+    },
+    {
+      "id": "trackInc",
+      "type": "cc",
+      "numbers": [
+        26
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "trackInc"
+      }
+    },
+    {
+      "id": "cursorUp",
+      "type": "cc",
+      "numbers": [
+        30
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "cursorUp"
+      }
+    },
+    {
+      "id": "cursorLeft",
+      "type": "cc",
+      "numbers": [
+        31
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "cursorLeft"
+      }
+    },
+    {
+      "id": "cursorRight",
+      "type": "cc",
+      "numbers": [
+        33
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "cursorRight"
+      }
+    },
+    {
+      "id": "cursorDown",
+      "type": "cc",
+      "numbers": [
+        34
+      ],
+      "action": {
+        "action": "mpc_hold",
+        "arg": "cursorDown"
+      }
+    }
+  ]
+}

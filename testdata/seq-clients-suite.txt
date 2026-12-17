@@ -1,0 +1,17 @@
+Client info
+  cur  clients : 5
+  peak clients : 5
+  max  clients : 192
+
+Client   0 : "System" [Kernel Legacy]
+  Port   0 : "Timer" (Rwe-) [In/Out]
+  Port   1 : "Announce" (R-e-) [In]
+Client  20 : "MPC Live II" [Kernel Legacy]
+  Port   0 : "MPC Public" (RWeX) [In/Out]
+  Port   1 : "MPC Private" (RWeX) [In/Out]
+Client  24 : "Launchpad Pro MK3" [Kernel]
+  Port   0 : "Launchpad Pro MK3 LPProMK3 MIDI" (RWeX) [In/Out]
+Client  28 : "S49MK2" [Kernel]
+  Port   0 : "Surface" (RWeX) [In/Out]
+Client  32 : "Console 1 Fader" [Kernel]
+  Port   0 : "Console 1 Fader MIDI 1" (RWeX) [In/Out]

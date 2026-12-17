@@ -1,0 +1,776 @@
+{
+  "id": "c1f",
+  "name": "Softube Console 1 Fader Mk I",
+  "mode": "generate",
+  "mapping": "mapping.json",
+  "reference": "testdata/console1fader-mk1.json",
+  "viewbox": [
+    0,
+    0,
+    1440,
+    620
+  ],
+  "svg": "c1f.svg",
+  "hotspots": [
+    {
+      "id": "solo-1",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 1,
+      "x": 28,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-1",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 1,
+      "x": 28,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-1",
+      "label": "Fader",
+      "control": "fader",
+      "index": 1,
+      "x": 28,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-1",
+      "label": "Touch",
+      "control": "touch",
+      "index": 1,
+      "x": 28,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-1",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 1,
+      "x": 28,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-2",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 2,
+      "x": 138,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-2",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 2,
+      "x": 138,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-2",
+      "label": "Fader",
+      "control": "fader",
+      "index": 2,
+      "x": 138,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-2",
+      "label": "Touch",
+      "control": "touch",
+      "index": 2,
+      "x": 138,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-2",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 2,
+      "x": 138,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-3",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 3,
+      "x": 248,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-3",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 3,
+      "x": 248,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-3",
+      "label": "Fader",
+      "control": "fader",
+      "index": 3,
+      "x": 248,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-3",
+      "label": "Touch",
+      "control": "touch",
+      "index": 3,
+      "x": 248,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-3",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 3,
+      "x": 248,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-4",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 4,
+      "x": 358,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-4",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 4,
+      "x": 358,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-4",
+      "label": "Fader",
+      "control": "fader",
+      "index": 4,
+      "x": 358,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-4",
+      "label": "Touch",
+      "control": "touch",
+      "index": 4,
+      "x": 358,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-4",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 4,
+      "x": 358,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-5",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 5,
+      "x": 468,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-5",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 5,
+      "x": 468,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-5",
+      "label": "Fader",
+      "control": "fader",
+      "index": 5,
+      "x": 468,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-5",
+      "label": "Touch",
+      "control": "touch",
+      "index": 5,
+      "x": 468,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-5",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 5,
+      "x": 468,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-6",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 6,
+      "x": 578,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-6",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 6,
+      "x": 578,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-6",
+      "label": "Fader",
+      "control": "fader",
+      "index": 6,
+      "x": 578,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-6",
+      "label": "Touch",
+      "control": "touch",
+      "index": 6,
+      "x": 578,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-6",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 6,
+      "x": 578,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-7",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 7,
+      "x": 688,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-7",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 7,
+      "x": 688,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-7",
+      "label": "Fader",
+      "control": "fader",
+      "index": 7,
+      "x": 688,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-7",
+      "label": "Touch",
+      "control": "touch",
+      "index": 7,
+      "x": 688,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-7",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 7,
+      "x": 688,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-8",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 8,
+      "x": 798,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-8",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 8,
+      "x": 798,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-8",
+      "label": "Fader",
+      "control": "fader",
+      "index": 8,
+      "x": 798,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-8",
+      "label": "Touch",
+      "control": "touch",
+      "index": 8,
+      "x": 798,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-8",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 8,
+      "x": 798,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-9",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 9,
+      "x": 908,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-9",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 9,
+      "x": 908,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-9",
+      "label": "Fader",
+      "control": "fader",
+      "index": 9,
+      "x": 908,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-9",
+      "label": "Touch",
+      "control": "touch",
+      "index": 9,
+      "x": 908,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-9",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 9,
+      "x": 908,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "solo-10",
+      "label": "Solo / Phase",
+      "control": "solo",
+      "index": 10,
+      "x": 1018,
+      "y": 42,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "mute-10",
+      "label": "Mute / Bypass",
+      "control": "mute",
+      "index": 10,
+      "x": 1018,
+      "y": 78,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "fader-10",
+      "label": "Fader",
+      "control": "fader",
+      "index": 10,
+      "x": 1018,
+      "y": 118,
+      "w": 96,
+      "h": 320
+    },
+    {
+      "id": "touch-10",
+      "label": "Touch",
+      "control": "touch",
+      "index": 10,
+      "x": 1018,
+      "y": 442,
+      "w": 96,
+      "h": 22
+    },
+    {
+      "id": "select-10",
+      "label": "Track Sel",
+      "control": "select",
+      "index": 10,
+      "x": 1018,
+      "y": 472,
+      "w": 96,
+      "h": 30
+    },
+    {
+      "id": "page-down",
+      "label": "Page \u2212",
+      "control": "page_down",
+      "index": 1,
+      "x": 1152,
+      "y": 54,
+      "w": 60,
+      "h": 30
+    },
+    {
+      "id": "page-up",
+      "label": "Page +",
+      "control": "page_up",
+      "index": 1,
+      "x": 1220,
+      "y": 54,
+      "w": 60,
+      "h": 30
+    },
+    {
+      "id": "display-on",
+      "label": "Display On",
+      "control": "display_on",
+      "index": 1,
+      "x": 1152,
+      "y": 90,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "display-auto",
+      "label": "Auto",
+      "control": "display_auto",
+      "index": 1,
+      "x": 1152,
+      "y": 120,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "display-mode",
+      "label": "Display Mode",
+      "control": "display_mode",
+      "index": 1,
+      "x": 1152,
+      "y": 150,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "load-drive",
+      "label": "Load Drive",
+      "control": "load_drive",
+      "index": 1,
+      "x": 1152,
+      "y": 180,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "load-strip",
+      "label": "Load Strip",
+      "control": "load_strip",
+      "index": 1,
+      "x": 1152,
+      "y": 210,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "control": "settings",
+      "index": 1,
+      "x": 1152,
+      "y": 240,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-send1",
+      "label": "Send 1",
+      "control": "mode_send1",
+      "index": 1,
+      "x": 1152,
+      "y": 292,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-send2",
+      "label": "Send 2",
+      "control": "mode_send2",
+      "index": 1,
+      "x": 1152,
+      "y": 322,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-send3",
+      "label": "Send 3",
+      "control": "mode_send3",
+      "index": 1,
+      "x": 1152,
+      "y": 352,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-volume",
+      "label": "Volume",
+      "control": "mode_volume",
+      "index": 1,
+      "x": 1152,
+      "y": 382,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-drive",
+      "label": "Drive",
+      "control": "mode_drive",
+      "index": 1,
+      "x": 1152,
+      "y": 412,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-character",
+      "label": "Character",
+      "control": "mode_character",
+      "index": 1,
+      "x": 1152,
+      "y": 442,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-inputgain",
+      "label": "Input Gain",
+      "control": "mode_input_gain",
+      "index": 1,
+      "x": 1152,
+      "y": 472,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-lowcut",
+      "label": "Low Cut",
+      "control": "mode_low_cut",
+      "index": 1,
+      "x": 1152,
+      "y": 502,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "mode-highcut",
+      "label": "High Cut",
+      "control": "mode_high_cut",
+      "index": 1,
+      "x": 1152,
+      "y": 532,
+      "w": 128,
+      "h": 26
+    },
+    {
+      "id": "assignable-1",
+      "label": "Assign 1",
+      "control": "assignable1",
+      "index": 1,
+      "x": 1296,
+      "y": 54,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "assignable-2",
+      "label": "Assign 2",
+      "control": "assignable2",
+      "index": 1,
+      "x": 1296,
+      "y": 86,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "assignable-3",
+      "label": "Assign 3",
+      "control": "assignable3",
+      "index": 1,
+      "x": 1296,
+      "y": 118,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "solo-ok",
+      "label": "Solo / OK",
+      "control": "solo_ok",
+      "index": 1,
+      "x": 1296,
+      "y": 158,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "mute-cancel",
+      "label": "Mute / Cancel",
+      "control": "mute_cancel",
+      "index": 1,
+      "x": 1296,
+      "y": 190,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "pan",
+      "label": "Pan / Select",
+      "control": "pan",
+      "index": 1,
+      "x": 1314.0,
+      "y": 228,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "id": "layer-mode",
+      "label": "Layer Mode",
+      "control": "layer_mode",
+      "index": 1,
+      "x": 1296,
+      "y": 344,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "assign-tracks",
+      "label": "Assign Track(s)",
+      "control": "assign_tracks",
+      "index": 1,
+      "x": 1296,
+      "y": 376,
+      "w": 116,
+      "h": 28
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "control": "shift",
+      "index": 1,
+      "x": 1296,
+      "y": 408,
+      "w": 116,
+      "h": 32
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "name": "LaunchpadProMK3",
+  "device": "Launchpad Pro MK3",
+  "manufacturer": "Novation",
+  "input": "Launchpad Pro MK3 LPProMK3 MIDI",
+  "output": "Launchpad Pro MK3 LPProMK3 MIDI",
+  "channel": 0,
+  "comment": "Programmer mode. Measured: top row CC 91-98 (< > session note chord custom sequencer save), left column CC 80..20 step 10 (up down clear duplicate quantise fixed-length play; the record button below them sends nothing), pads notes 11-88, track-select row notes 101-108.",
+  "controls": [
+    {
+      "id": "nav_left",
+      "type": "cc",
+      "numbers": [
+        91
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "cursorLeft"
+      }
+    },
+    {
+      "id": "nav_right",
+      "type": "cc",
+      "numbers": [
+        92
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "cursorRight"
+      }
+    },
+    {
+      "id": "sequencer",
+      "type": "cc",
+      "numbers": [
+        97
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "sequence"
+      }
+    },
+    {
+      "id": "nav_up",
+      "type": "cc",
+      "numbers": [
+        80
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "cursorUp"
+      }
+    },
+    {
+      "id": "nav_down",
+      "type": "cc",
+      "numbers": [
+        70
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "cursorDown"
+      }
+    },
+    {
+      "id": "quantise",
+      "type": "cc",
+      "numbers": [
+        40
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "quantizeApply"
+      }
+    },
+    {
+      "id": "play",
+      "type": "cc",
+      "numbers": [
+        20
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "playStart"
+      }
+    },
+    {
+      "id": "track_select",
+      "type": "note",
+      "numbers": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "action": "focus_track"
+    },
+    {
+      "id": "record",
+      "type": "cc",
+      "numbers": [
+        10
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "record"
+      }
+    }
+  ]
+}

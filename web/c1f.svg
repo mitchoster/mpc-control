@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" role="img"
+     aria-label="Console 1 Fader schematic">
+<style>
+  .c1f-bg { fill: #12161c; stroke: #2a3340; stroke-width: 1.5; }
+  .c1f-panel { fill: #151a21; stroke: #2a3340; stroke-width: 1.2; }
+  .c1f-btn { fill: #1c232c; stroke: #2a3340; }
+  .c1f-btn-ghost { fill: #161b22; stroke: #263241; }
+  .c1f-btn-select { fill: #1a2530; stroke: #2b3d4e; }
+  .c1f-btn-shift { fill: #2a2033; stroke: #4b3a5c; }
+  .c1f-meter { fill: #101b13; stroke: #24402c; }
+  .c1f-meter-fill { fill: #2f7d4f; }
+  .c1f-rail { fill: #0b0e13; stroke: #2a3340; }
+  .c1f-cap { fill: #2b3644; stroke: #46566a; }
+  .c1f-knob { fill: #1c232c; stroke: #46566a; stroke-width: 2; }
+  .c1f-tick { stroke: #3d4b5c; stroke-width: 1; }
+  .c1f-txt { fill: #d7dee8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+              text-anchor: middle; pointer-events: none; }
+  .c1f-cap-txt { fill: #8b98a8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                  font-size: 10px; text-anchor: middle; letter-spacing: .06em; }
+  .c1f-hs { cursor: pointer; }
+</style>
+<rect class="c1f-bg" x="10" y="12" width="1420" height="596" rx="16"/>
+<rect class="c1f-btn" x="28" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-1" x="28" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="28" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-1" x="28" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="36" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="38" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="36" y1="201" x2="52" y2="201"/>
+<line class="c1f-tick" x1="36" y1="280" x2="52" y2="280"/>
+<line class="c1f-tick" x1="36" y1="359" x2="52" y2="359"/>
+<rect class="c1f-rail" x="74" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="58" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-1" x="28" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="28" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-1" x="28" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="28" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-1" x="28" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="138" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-2" x="138" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="138" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-2" x="138" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="146" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="148" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="146" y1="201" x2="162" y2="201"/>
+<line class="c1f-tick" x1="146" y1="280" x2="162" y2="280"/>
+<line class="c1f-tick" x1="146" y1="359" x2="162" y2="359"/>
+<rect class="c1f-rail" x="184" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="168" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-2" x="138" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="138" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-2" x="138" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="138" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-2" x="138" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="248" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-3" x="248" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="248" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-3" x="248" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="256" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="258" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="256" y1="201" x2="272" y2="201"/>
+<line class="c1f-tick" x1="256" y1="280" x2="272" y2="280"/>
+<line class="c1f-tick" x1="256" y1="359" x2="272" y2="359"/>
+<rect class="c1f-rail" x="294" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="278" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-3" x="248" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="248" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-3" x="248" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="248" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-3" x="248" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="358" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-4" x="358" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="358" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-4" x="358" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="366" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="368" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="366" y1="201" x2="382" y2="201"/>
+<line class="c1f-tick" x1="366" y1="280" x2="382" y2="280"/>
+<line class="c1f-tick" x1="366" y1="359" x2="382" y2="359"/>
+<rect class="c1f-rail" x="404" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="388" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-4" x="358" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="358" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-4" x="358" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="358" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-4" x="358" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="468" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-5" x="468" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="468" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-5" x="468" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="476" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="478" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="476" y1="201" x2="492" y2="201"/>
+<line class="c1f-tick" x1="476" y1="280" x2="492" y2="280"/>
+<line class="c1f-tick" x1="476" y1="359" x2="492" y2="359"/>
+<rect class="c1f-rail" x="514" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="498" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-5" x="468" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="468" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-5" x="468" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="468" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-5" x="468" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="578" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-6" x="578" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="578" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-6" x="578" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="586" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="588" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="586" y1="201" x2="602" y2="201"/>
+<line class="c1f-tick" x1="586" y1="280" x2="602" y2="280"/>
+<line class="c1f-tick" x1="586" y1="359" x2="602" y2="359"/>
+<rect class="c1f-rail" x="624" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="608" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-6" x="578" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="578" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-6" x="578" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="578" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-6" x="578" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="688" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-7" x="688" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="688" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-7" x="688" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="696" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="698" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="696" y1="201" x2="712" y2="201"/>
+<line class="c1f-tick" x1="696" y1="280" x2="712" y2="280"/>
+<line class="c1f-tick" x1="696" y1="359" x2="712" y2="359"/>
+<rect class="c1f-rail" x="734" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="718" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-7" x="688" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="688" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-7" x="688" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="688" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-7" x="688" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="798" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-8" x="798" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="798" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-8" x="798" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="806" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="808" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="806" y1="201" x2="822" y2="201"/>
+<line class="c1f-tick" x1="806" y1="280" x2="822" y2="280"/>
+<line class="c1f-tick" x1="806" y1="359" x2="822" y2="359"/>
+<rect class="c1f-rail" x="844" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="828" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-8" x="798" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="798" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-8" x="798" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="798" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-8" x="798" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="908" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-9" x="908" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="908" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-9" x="908" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="916" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="918" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="916" y1="201" x2="932" y2="201"/>
+<line class="c1f-tick" x1="916" y1="280" x2="932" y2="280"/>
+<line class="c1f-tick" x1="916" y1="359" x2="932" y2="359"/>
+<rect class="c1f-rail" x="954" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="938" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-9" x="908" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="908" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-9" x="908" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="908" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-9" x="908" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="1018" y="42" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-10" x="1018" y="42" width="96" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="1018" y="78" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-10" x="1018" y="78" width="96" height="30" fill="transparent"/>
+<rect class="c1f-meter" x="1026" y="122" width="16" height="316" rx="4"/>
+<rect class="c1f-meter-fill" x="1028" y="248" width="12" height="188" rx="3"/>
+<line class="c1f-tick" x1="1026" y1="201" x2="1042" y2="201"/>
+<line class="c1f-tick" x1="1026" y1="280" x2="1042" y2="280"/>
+<line class="c1f-tick" x1="1026" y1="359" x2="1042" y2="359"/>
+<rect class="c1f-rail" x="1064" y="122" width="8" height="316" rx="4"/>
+<rect class="c1f-cap" x="1048" y="300" width="40" height="22" rx="4"/>
+<rect class="c1f-hs" data-hs="fader-10" x="1018" y="118" width="96" height="320" fill="transparent"/>
+<rect class="c1f-btn-ghost" x="1018" y="442" width="96" height="22" rx="5"/>
+<rect class="c1f-hs" data-hs="touch-10" x="1018" y="442" width="96" height="22" fill="transparent"/>
+<rect class="c1f-btn-select" x="1018" y="472" width="96" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="select-10" x="1018" y="472" width="96" height="30" fill="transparent"/>
+<rect class="c1f-panel" x="1140" y="24" width="284" height="572" rx="12"/>
+<rect class="c1f-btn" x="1152" y="54" width="60" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="page-down" x="1152" y="54" width="60" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="1220" y="54" width="60" height="30" rx="5"/>
+<rect class="c1f-hs" data-hs="page-up" x="1220" y="54" width="60" height="30" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="90" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="display-on" x="1152" y="90" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="120" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="display-auto" x="1152" y="120" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="150" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="display-mode" x="1152" y="150" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="180" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="load-drive" x="1152" y="180" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="210" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="load-strip" x="1152" y="210" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="240" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="settings" x="1152" y="240" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="292" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-send1" x="1152" y="292" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="322" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-send2" x="1152" y="322" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="352" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-send3" x="1152" y="352" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="382" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-volume" x="1152" y="382" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="412" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-drive" x="1152" y="412" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="442" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-character" x="1152" y="442" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="472" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-inputgain" x="1152" y="472" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="502" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-lowcut" x="1152" y="502" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1152" y="532" width="128" height="26" rx="5"/>
+<rect class="c1f-hs" data-hs="mode-highcut" x="1152" y="532" width="128" height="26" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="54" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="assignable-1" x="1296" y="54" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="86" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="assignable-2" x="1296" y="86" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="118" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="assignable-3" x="1296" y="118" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="158" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="solo-ok" x="1296" y="158" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="190" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="mute-cancel" x="1296" y="190" width="116" height="28" fill="transparent"/>
+<circle class="c1f-knob" cx="1354.0" cy="268" r="40"/>
+<line class="c1f-tick" x1="1354.0" y1="268" x2="1354.0" y2="238" stroke-width="3"/>
+<rect class="c1f-hs" data-hs="pan" x="1314.0" y="228" width="80" height="80" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="344" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="layer-mode" x="1296" y="344" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn" x="1296" y="376" width="116" height="28" rx="5"/>
+<rect class="c1f-hs" data-hs="assign-tracks" x="1296" y="376" width="116" height="28" fill="transparent"/>
+<rect class="c1f-btn-shift" x="1296" y="408" width="116" height="32" rx="5"/>
+<rect class="c1f-hs" data-hs="shift" x="1296" y="408" width="116" height="32" fill="transparent"/>
+<text class="c1f-cap-txt" x="76" y="32" text-anchor="middle">1</text>
+<text class="c1f-txt" x="76.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="76.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="76.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="76.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="186" y="32" text-anchor="middle">2</text>
+<text class="c1f-txt" x="186.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="186.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="186.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="186.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="296" y="32" text-anchor="middle">3</text>
+<text class="c1f-txt" x="296.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="296.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="296.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="296.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="406" y="32" text-anchor="middle">4</text>
+<text class="c1f-txt" x="406.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="406.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="406.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="406.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="516" y="32" text-anchor="middle">5</text>
+<text class="c1f-txt" x="516.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="516.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="516.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="516.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="626" y="32" text-anchor="middle">6</text>
+<text class="c1f-txt" x="626.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="626.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="626.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="626.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="736" y="32" text-anchor="middle">7</text>
+<text class="c1f-txt" x="736.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="736.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="736.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="736.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="846" y="32" text-anchor="middle">8</text>
+<text class="c1f-txt" x="846.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="846.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="846.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="846.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="956" y="32" text-anchor="middle">9</text>
+<text class="c1f-txt" x="956.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="956.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="956.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="956.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="1066" y="32" text-anchor="middle">10</text>
+<text class="c1f-txt" x="1066.0" y="61.0" font-size="11">Solo / Phase</text>
+<text class="c1f-txt" x="1066.0" y="97.0" font-size="11">Mute / Bypass</text>
+<text class="c1f-txt" x="1066.0" y="456.6" font-size="10">Touch</text>
+<text class="c1f-txt" x="1066.0" y="491.0" font-size="11">Track Sel</text>
+<text class="c1f-cap-txt" x="571" y="538" text-anchor="middle">10 fader strips · 10 tracks per bank · Page moves the bank</text>
+<text class="c1f-cap-txt" x="571" y="556" text-anchor="middle">Overview schematic — not a vendor drawing; hover a box to see its control id</text>
+<text class="c1f-cap-txt" x="1216.0" y="46" text-anchor="middle">TRANSPORT / DISPLAY</text>
+<text class="c1f-txt" x="1182.0" y="73.7" font-size="13">Page −</text>
+<text class="c1f-txt" x="1250.0" y="73.7" font-size="13">Page +</text>
+<text class="c1f-txt" x="1216.0" y="107.0" font-size="11">Display On</text>
+<text class="c1f-txt" x="1216.0" y="137.0" font-size="11">Auto</text>
+<text class="c1f-txt" x="1216.0" y="167.0" font-size="11">Display Mode</text>
+<text class="c1f-txt" x="1216.0" y="197.0" font-size="11">Load Drive</text>
+<text class="c1f-txt" x="1216.0" y="227.0" font-size="11">Load Strip</text>
+<text class="c1f-txt" x="1216.0" y="257.0" font-size="11">Settings</text>
+<text class="c1f-cap-txt" x="1216.0" y="284" text-anchor="middle">FADER MODE</text>
+<text class="c1f-txt" x="1216.0" y="309.0" font-size="11">Send 1</text>
+<text class="c1f-txt" x="1216.0" y="339.0" font-size="11">Send 2</text>
+<text class="c1f-txt" x="1216.0" y="369.0" font-size="11">Send 3</text>
+<text class="c1f-txt" x="1216.0" y="399.0" font-size="11">Volume</text>
+<text class="c1f-txt" x="1216.0" y="429.0" font-size="11">Drive</text>
+<text class="c1f-txt" x="1216.0" y="459.0" font-size="11">Character</text>
+<text class="c1f-txt" x="1216.0" y="489.0" font-size="11">Input Gain</text>
+<text class="c1f-txt" x="1216.0" y="519.0" font-size="11">Low Cut</text>
+<text class="c1f-txt" x="1216.0" y="549.0" font-size="11">High Cut</text>
+<text class="c1f-cap-txt" x="1354.0" y="46" text-anchor="middle">ASSIGNABLE</text>
+<text class="c1f-txt" x="1354.0" y="72.0" font-size="11">Assign 1</text>
+<text class="c1f-txt" x="1354.0" y="104.0" font-size="11">Assign 2</text>
+<text class="c1f-txt" x="1354.0" y="136.0" font-size="11">Assign 3</text>
+<text class="c1f-txt" x="1354.0" y="176.0" font-size="11">Solo / OK</text>
+<text class="c1f-txt" x="1354.0" y="208.0" font-size="11">Mute / Cancel</text>
+<text class="c1f-txt" x="1354.0" y="288" font-size="10">PAN / SELECT</text>
+<text class="c1f-cap-txt" x="1354.0" y="336" text-anchor="middle">LAYER / SHIFT</text>
+<text class="c1f-txt" x="1354.0" y="362.0" font-size="11">Layer Mode</text>
+<text class="c1f-txt" x="1354.0" y="393.6" font-size="10">Assign Track(s)</text>
+<text class="c1f-txt" x="1354.0" y="428.7" font-size="13">Shift</text>
+</svg>

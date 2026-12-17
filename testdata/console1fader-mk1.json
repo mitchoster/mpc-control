@@ -1,0 +1,260 @@
+{
+  "name": "Console1FaderMk1",
+  "device": "Console 1 Fader (Mk I)",
+  "manufacturer": "Softube",
+  "input": "Console 1 Fader MIDI 1",
+  "output": "Console 1 Fader MIDI 1",
+  "channel": 0,
+  "comment": "Softube Console 1 Fader Mk I as a global MPC surface: 10 motorised faders over banks of ten, send 1-3 layers, mute/solo strips, pan on the last fader moved. Measured on MPC Live II 3.10.1.12, 2026-11-30.",
+  "controls": [
+    {
+      "id": "fader",
+      "type": "cc",
+      "numbers": [
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118
+      ],
+      "action": "track_volume",
+      "deadband": 1,
+      "feedback": {
+        "type": "cc"
+      },
+      "touch_numbers": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "layers": {
+        "send1": {
+          "action": "track_send",
+          "arg": 1
+        },
+        "send2": {
+          "action": "track_send",
+          "arg": 2
+        },
+        "send3": {
+          "action": "track_send",
+          "arg": 3
+        }
+      }
+    },
+    {
+      "id": "touch",
+      "type": "cc",
+      "numbers": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "action": "focus_track"
+    },
+    {
+      "id": "pan",
+      "type": "cc",
+      "numbers": [
+        120
+      ],
+      "action": "selected_pan"
+    },
+    {
+      "id": "mode_volume",
+      "type": "cc",
+      "numbers": [
+        21
+      ],
+      "action": {
+        "action": "set_layer",
+        "arg": "volume"
+      },
+      "edge": true
+    },
+    {
+      "id": "mode_send1",
+      "type": "cc",
+      "numbers": [
+        27
+      ],
+      "action": {
+        "action": "set_layer",
+        "arg": "send1"
+      },
+      "edge": true
+    },
+    {
+      "id": "mode_send2",
+      "type": "cc",
+      "numbers": [
+        26
+      ],
+      "action": {
+        "action": "set_layer",
+        "arg": "send2"
+      },
+      "edge": true
+    },
+    {
+      "id": "mode_send3",
+      "type": "cc",
+      "numbers": [
+        25
+      ],
+      "action": {
+        "action": "set_layer",
+        "arg": "send3"
+      },
+      "edge": true
+    },
+    {
+      "id": "select",
+      "type": "cc",
+      "numbers": [
+        61,
+        58,
+        55,
+        52,
+        49,
+        46,
+        43,
+        40,
+        37,
+        34
+      ],
+      "action": "select_slot",
+      "edge": true,
+      "led": {
+        "type": "cc",
+        "state": "recarm"
+      }
+    },
+    {
+      "id": "mute",
+      "type": "cc",
+      "numbers": [
+        62,
+        59,
+        56,
+        53,
+        50,
+        47,
+        44,
+        41,
+        38,
+        35
+      ],
+      "action": "track_mute",
+      "edge": true,
+      "led": {
+        "type": "cc",
+        "state": "mute"
+      }
+    },
+    {
+      "id": "solo",
+      "type": "cc",
+      "numbers": [
+        63,
+        60,
+        57,
+        54,
+        51,
+        48,
+        45,
+        42,
+        39,
+        36
+      ],
+      "action": "track_solo",
+      "edge": true,
+      "led": {
+        "type": "cc",
+        "state": "solo"
+      }
+    },
+    {
+      "id": "page_up",
+      "type": "cc",
+      "numbers": [
+        32
+      ],
+      "action": "bank_up",
+      "edge": true
+    },
+    {
+      "id": "page_down",
+      "type": "cc",
+      "numbers": [
+        33
+      ],
+      "action": "bank_down",
+      "edge": true
+    },
+    {
+      "id": "assignable1",
+      "type": "cc",
+      "numbers": [
+        22
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "barForward"
+      }
+    },
+    {
+      "id": "assignable2",
+      "type": "cc",
+      "numbers": [
+        23
+      ],
+      "edge": true,
+      "action": "transport_toggle"
+    },
+    {
+      "id": "assignable3",
+      "type": "cc",
+      "numbers": [
+        24
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "barBack"
+      }
+    },
+    {
+      "id": "solo_ok",
+      "type": "cc",
+      "numbers": [
+        18
+      ],
+      "edge": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "undo"
+      }
+    }
+  ]
+}

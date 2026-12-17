@@ -1,0 +1,55 @@
+Client info
+  cur  clients : 4
+  peak clients : 4
+  max  clients : 192
+
+Client   0 : "System" [Kernel Legacy]
+  Port   0 : "Timer" (Rwe-) [In/Out]
+  Port   1 : "Announce" (R-e-) [In]
+Client  20 : "MPC Live II" [Kernel Legacy]
+  Port   0 : "MPC Public" (RWeX) [In/Out]
+  Port   1 : "MPC Private" (RWeX) [In/Out]
+  Port   2 : "MPC MIDI Port A" (RWeX) [In/Out]
+    Connecting To: 129:0
+    Connected From: 129:3
+  Port   3 : "MPC MIDI Port B" (RWeX) [In/Out]
+    Connecting To: 129:1
+    Connected From: 129:4
+Client 128 : "JUCE" [User Legacy]
+  Port   0 : "Virtual MIDI Output 1" (-We-) [Out]
+    Connected From: 129:7
+  Port   1 : "Virtual MIDI Output 2" (-We-) [Out]
+    Connected From: 129:5
+  Port   2 : "Virtual MIDI Input 1" (R-e-) [In]
+    Connecting To: 129:6
+  Port   3 : "Virtual MIDI Input 2" (R-e-) [In]
+    Connecting To: 129:2
+  Input pool :
+    Pool size          : 200
+    Cells in use       : 0
+    Peak cells in use  : 1
+    Alloc success      : 2
+    Alloc failures     : 0
+Client 129 : "MPC 3" [User Legacy]
+  Port   0 : "MPC Live II MPC MIDI Port A" (-we-) [Out]
+    Connected From: 20:2
+  Port   1 : "MPC Live II MPC MIDI Port B" (-we-) [Out]
+    Connected From: 20:3
+  Port   2 : "JUCE Virtual MIDI Input 2" (-we-) [Out]
+    Connected From: 128:3
+  Port   3 : "MPC Live II MPC MIDI Port A" (r-e-) [In]
+    Connecting To: 20:2
+  Port   4 : "MPC Live II MPC MIDI Port B" (r-e-) [In]
+    Connecting To: 20:3
+  Port   5 : "JUCE Virtual MIDI Output 2" (r-e-) [In]
+    Connecting To: 128:1
+  Port   6 : "JUCE Virtual MIDI Input 1" (-we-) [Out]
+    Connected From: 128:2
+  Port   7 : "JUCE Virtual MIDI Output 1" (r-e-) [In]
+    Connecting To: 128:0
+  Input pool :
+    Pool size          : 200
+    Cells in use       : 0
+    Peak cells in use  : 0
+    Alloc success      : 0
+    Alloc failures     : 0
