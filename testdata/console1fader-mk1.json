@@ -5,7 +5,11 @@
   "input": "Console 1 Fader MIDI 1",
   "output": "Console 1 Fader MIDI 1",
   "channel": 0,
-  "comment": "Softube Console 1 Fader Mk I as a global MPC surface: 10 motorised faders over banks of ten, send 1-3 layers, mute/solo strips, pan on the last fader moved. Measured on MPC Live II 3.10.1.12, 2026-11-30.",
+  "comment": "Softube Console 1 Fader Mk I as a global MPC surface: 10 motorised faders over banks of ten, send 1-3 layers, mute/solo strips, pan on the last fader moved. Measured on MPC Live II 3.10.1.12, 2026-11-30. Coverage: every hotspot of the Console 1 Fader schematic is bound except display_auto, load_strip and assign_tracks, whose CC numbers have never been captured (the editor's Learn can find them; nothing is guessed). Undo/redo: Solo/OK = undo, Shift (CC 11) + Solo/OK = redo; Mute/Cancel is the mirror pair (redo, Shift + Mute/Cancel = undo), so both directions also work without Shift. Shift is the top-level CC modifier (the shift hotspot is also kept as a none control so the schematic stays fully covered; the engine claims CC 11 once). LED feedback: the strip-key LEDs are momentary (light only on a press, then off) on the unit's LED output CCs (select 86-5n, mute 87-5n, solo 89-5n for strip n; community Cubase script evidence). The Pan/Select ring follows the pan of the knob's target track on CC 120 (0 = left, 64 = centre, 127 = right; same source as the Cubase script, which binds the knob with an output port on CC 120; not yet confirmed on our unit). Display On/Mode, Load Drive, Drive/Character/Input Gain/Low Cut/High Cut have no per-track MPC equivalent and are claimed as 'none'. Layer Mode / Settings are CC 13/14 in unconfirmed order, both 'none'. Numbers from the measured map in NOW.md; the added bindings are offline-only (not run on the unit).",
+  "shift": {
+    "type": "cc",
+    "number": 11
+  },
   "controls": [
     {
       "id": "fader",
@@ -77,7 +81,11 @@
       "numbers": [
         120
       ],
-      "action": "selected_pan"
+      "action": "selected_pan",
+      "led": {
+        "type": "cc",
+        "state": "selected_pan"
+      }
     },
     {
       "id": "mode_volume",
@@ -146,7 +154,19 @@
       "edge": true,
       "led": {
         "type": "cc",
-        "state": "recarm"
+        "state": "momentary",
+        "numbers": [
+          81,
+          76,
+          71,
+          66,
+          61,
+          56,
+          51,
+          46,
+          41,
+          36
+        ]
       }
     },
     {
@@ -168,7 +188,19 @@
       "edge": true,
       "led": {
         "type": "cc",
-        "state": "mute"
+        "state": "momentary",
+        "numbers": [
+          82,
+          77,
+          72,
+          67,
+          62,
+          57,
+          52,
+          47,
+          42,
+          37
+        ]
       }
     },
     {
@@ -190,7 +222,19 @@
       "edge": true,
       "led": {
         "type": "cc",
-        "state": "solo"
+        "state": "momentary",
+        "numbers": [
+          84,
+          79,
+          74,
+          69,
+          64,
+          59,
+          54,
+          49,
+          44,
+          39
+        ]
       }
     },
     {
@@ -252,9 +296,113 @@
       ],
       "edge": true,
       "action": {
-        "action": "mpc_press",
-        "arg": "undo"
+        "action": "undo"
+      },
+      "shift": {
+        "action": "redo"
       }
+    },
+    {
+      "id": "mute_cancel",
+      "type": "cc",
+      "numbers": [
+        17
+      ],
+      "edge": true,
+      "action": {
+        "action": "redo"
+      },
+      "shift": {
+        "action": "undo"
+      }
+    },
+    {
+      "id": "shift",
+      "type": "cc",
+      "numbers": [
+        11
+      ],
+      "action": "none"
+    },
+    {
+      "id": "display_on",
+      "type": "cc",
+      "numbers": [
+        31
+      ],
+      "action": "none"
+    },
+    {
+      "id": "display_mode",
+      "type": "cc",
+      "numbers": [
+        30
+      ],
+      "action": "none"
+    },
+    {
+      "id": "load_drive",
+      "type": "cc",
+      "numbers": [
+        29
+      ],
+      "action": "none"
+    },
+    {
+      "id": "mode_drive",
+      "type": "cc",
+      "numbers": [
+        20
+      ],
+      "action": "none"
+    },
+    {
+      "id": "mode_character",
+      "type": "cc",
+      "numbers": [
+        19
+      ],
+      "action": "none"
+    },
+    {
+      "id": "mode_input_gain",
+      "type": "cc",
+      "numbers": [
+        16
+      ],
+      "action": "none"
+    },
+    {
+      "id": "mode_low_cut",
+      "type": "cc",
+      "numbers": [
+        12
+      ],
+      "action": "none"
+    },
+    {
+      "id": "mode_high_cut",
+      "type": "cc",
+      "numbers": [
+        15
+      ],
+      "action": "none"
+    },
+    {
+      "id": "layer_mode",
+      "type": "cc",
+      "numbers": [
+        13
+      ],
+      "action": "none"
+    },
+    {
+      "id": "settings",
+      "type": "cc",
+      "numbers": [
+        14
+      ],
+      "action": "none"
     }
   ]
 }

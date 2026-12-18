@@ -245,7 +245,7 @@ func SetLEDState(mapping *Value, control, state string) error {
 		return nil
 	}
 	if !ledStates[state] {
-		return fmt.Errorf("led state must be one of [always mute never recarm shift solo], got %q", state)
+		return fmt.Errorf("led state must be one of [always momentary mute never recarm selected_pan shift solo], got %q", state)
 	}
 	led, ok := c.Get("led")
 	if !ok || !led.IsObject() {

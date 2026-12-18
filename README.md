@@ -88,6 +88,8 @@ No local Go? `build.sh` falls back to `golang:1.23-alpine` (tar-stream in, binar
   is per slot.
 - `TestLearn*` — journal parsing (idle fader chatter vs. one press) and the restore-on-timeout /
   restore-on-error paths against a fake device.
+- `TestReferenceMappingsCoverEveryHotspotControl` — every hotspot control is either mapped in the
+  reference controller JSON or listed as free with a reason.
 
 ## The Launchpad Pro MK3 page: the surface as rows
 
@@ -97,19 +99,48 @@ surface the same way the hardware is built, and the editor edits it that way:
 | region | mapping control | numbers |
 |---|---|---|
 | 8x8 pads | `pad_row1` … `pad_row8` | one row per control: 11–18, 21–28, … 81–88 |
-| right column | `side` | 19, 29, … 89 |
+| right column | `side` | CC 19, 29, … 89 |
 | top row | per button (`nav_left`, `session`, `sequencer`, …) | CC 91–99 |
 | left column | per button (`nav_up`, `clear`, `quantise`, `play`, `record`, …) | CC 80, 70, … 10 |
-| track row | `track_select` | notes 101–108 |
-| CTRL row | `ctrl` | notes 1–8 |
+| track row | `track_select` | CC 101–108 |
+| CTRL row | `ctrl` | CC 1–8 |
 
 Rows are homogeneous, so they are *one* control with eight numbers — exactly the C1F's model. The
 left column and the top row are not (every button is a different function), so they stay one control
 per button. A hotspot carries `row`, `rowNumbers` and `rowLabel`; clicking any pad in an unmapped row
 offers to add the whole row in one go, and the region chips above the schematic count what is bound.
 
+Reference mapping (`controls/launchpadpro.json`, offline only — generator-validated, not run on a unit):
+
+| group | action |
+|---|---|
+| `<` `>` / up, down | cursor left/right/up/down |
+| session / note / chord / custom / sequencer | `arrange` / `keyboardControl` / `chord` / `stop` / `sequence` |
+| clear / quantise / fixed length / play / record | `erase` / `quantizeApply` / `fullLevel` / `playStart` / `record` |
+| track select (CC 101-108) | `focus_track` (pan/volume target) |
+| CTRL row (CC 1-8) / side column (CC 19-89) | `track_mute` / `track_solo` for tracks 1-8 (function buttons, not pads) |
+| save, duplicate, logo | `none`: no known MPC counterpart |
+| 8x8 pads, note 90 | **not claimed** — pads stay pads (owner decision); note 90 has no known function |
+
+Clip launch cannot be expressed in a generated mapping; it stays in `Lab/launchpad-clips/LaunchpadClips.lua`.
+CC buttons use `press_only` (the unit sends real press/release). `TestReferenceMappingsCoverEveryHotspotControl`
+fails when a hotspot control is neither mapped nor listed as free with a reason. The Console 1 Fader reference
+binds every hotspot except `display_auto`, `load_strip` and `assign_tracks` (CC numbers never captured — use Learn).
+
 Regenerate both files from the one table with `python3 tools/gen-lp-schematic.py`; the geometry test
 fails if the SVG and the JSON drift.
+
+## Verified on the unit (2026-12-17/18)
+
+- Deployed on a Live II (MPC OS 3.11.0.12) and active on `:8099`.
+- Console 1 Fader: faders, sends, pan, mute/solo, banking and transport verified; undo/redo
+  (Solo/OK = undo, Shift+Solo/OK = redo; Mute/Cancel = redo, Shift+Mute/Cancel = undo) and
+  pan-ring feedback (CC 120) confirmed by the owner.
+- Console 1 Fader known limitation: strip-key LEDs are mapped as `momentary`, but the hardware
+  still latches them on press/release. The momentary behaviour is not working; parked.
+- Launchpad Pro MK3 reference mapping corrected to CC types for right column, track select and
+  CTRL row (the unit sends CCs, not notes). Actual clip/scene launching remains in the
+  hand-written `LaunchpadClips.lua` (separate `mpc-controller-scripts` repo).
 
 ## Install on the MPC
 
@@ -148,7 +179,7 @@ without writing anything.
 | GET | `/api/status` | acvs, journal, disk, filmstrips, deploy drift |
 | GET | `/api/actions` | action names, docs, and which argument (if any) each takes |
 | GET | `/api/controller[?controller=<id>]` | hotspot metadata for one controller (default `c1f`) |
-| GET | `/c1f.svg`, `/xt.svg` | the schematics, as SVG |
+| GET | `/c1f.svg`, `/xt.svg`, `/lp.svg` | the schematics, as SVG |
 | POST | `/api/learn` | `{control,index,controller?,timeout_seconds?}` → swap in a probe script, return `{cc,value,channel,elapsed_ms}`, always restore the mapping; C1F only |
 | GET | `/api/config` | paths and version |
 | GET | `/api/suite/status` | controller suite status: S49 MK2 (ALSA/process/systemd/launcher), Console 1 Fader, Launchpad Pro |

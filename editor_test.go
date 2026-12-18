@@ -177,18 +177,18 @@ func TestEditorFeedbackAndLED(t *testing.T) {
 
 func TestEditorAddControlForAnUnmappedHotspot(t *testing.T) {
 	mapping := referenceMapping(t)
-	if _, ok := findControl(mustControls(t, mapping), "mute_cancel"); ok {
-		t.Fatal("mute_cancel is already in the reference mapping — pick another hotspot for this test")
+	if _, ok := findControl(mustControls(t, mapping), "display_auto"); ok {
+		t.Fatal("display_auto is already in the reference mapping — pick another hotspot for this test")
 	}
-	if err := AddControl(mapping, "mute_cancel", "cc", []int{17}, "track_mute", ""); err != nil {
+	if err := AddControl(mapping, "display_auto", "cc", []int{28}, "track_mute", ""); err != nil {
 		t.Fatal(err)
 	}
 	built := buildFromEditor(t, mapping)
-	if !strings.Contains(string(built.Lua), `["id"] = "mute_cancel"`) {
+	if !strings.Contains(string(built.Lua), `["id"] = "display_auto"`) {
 		t.Fatalf("new control is not in the generated lua")
 	}
 	// Adding it twice must not produce a mapping that only fails on deploy.
-	if err := AddControl(mapping, "mute_cancel", "cc", []int{17}, "track_mute", ""); err == nil {
+	if err := AddControl(mapping, "display_auto", "cc", []int{28}, "track_mute", ""); err == nil {
 		t.Fatal("duplicate control id was accepted")
 	}
 }

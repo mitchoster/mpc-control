@@ -29,7 +29,7 @@ const checksumPlaceholder = "000000000000000000000000000000000000000000000000000
 
 var actionDocs = map[string]string{
 	"track_volume":     "0..127 -> track volume of slot N",
-	"track_pan":        "0..127 -> pan of slot N (-1..1)",
+	"track_pan":        "0..127 -> pan of slot N (Pan 0..1, 0.5 = centre)",
 	"track_send":       "0..127 -> send <arg> of slot N (0..1); requires arg 1..4",
 	"track_mute":       "toggle mute of slot N",
 	"track_solo":       "toggle solo of slot N",
@@ -41,6 +41,8 @@ var actionDocs = map[string]string{
 	"mpc_press":        "click an MPC front-panel control; arg is the controlSurface name (undo, stop ...)",
 	"mpc_hold":         "hold an MPC front-panel control while the button is down (>=64 Press, <64 Release); arg is the controlSurface name",
 	"transport_toggle": "play or stop, whichever is not running",
+	"undo":             "undo the last MPC action (commandManager.Undo; falls back to the Undo button)",
+	"redo":             "redo the last undone MPC action (commandManager.Redo; falls back to Shift + the Undo button)",
 	"select_slot":      "focus the channel for pan and toggle its record arm",
 	"set_layer":        "switch the fader layer: arg is a layer name, or 'volume' for the base action",
 	"bank_up":          "move the ten faders to the next bank of ten tracks",
@@ -49,7 +51,7 @@ var actionDocs = map[string]string{
 }
 
 var sendActions = map[string]bool{"track_send": true, "selected_send": true}
-var ledStates = map[string]bool{"mute": true, "solo": true, "recarm": true, "shift": true, "always": true, "never": true}
+var ledStates = map[string]bool{"mute": true, "solo": true, "recarm": true, "selected_pan": true, "momentary": true, "shift": true, "always": true, "never": true}
 
 // actionList returns the action names with their one-line docs and the argument shape the UI needs:
 // arg = "" (none), "send" (1..4), "layer" (a layer name) or "text" (a free string).
@@ -165,9 +167,19 @@ func Validate(mapping *Value, source string) error {
 	}
 
 	if shift, ok := mapping.Get("shift"); ok && shift.Truthy() {
-		note, _ := shift.Get("note")
-		if err := checkNumber(note, source+": shift.note"); err != nil {
-			return err
+		if num, hasNumber := shift.Get("number"); hasNumber && num.Kind != kNull {
+			t, _ := shift.Get("type")
+			if !t.IsString() || (t.Str != "cc" && t.Str != "note") {
+				return fmt.Errorf("%s: shift.type must be cc or note", source)
+			}
+			if err := checkNumber(num, source+": shift.number"); err != nil {
+				return err
+			}
+		} else {
+			note, _ := shift.Get("note")
+			if err := checkNumber(note, source+": shift.note"); err != nil {
+				return err
+			}
 		}
 		if led, ok := shift.Get("led"); ok && led.Truthy() {
 			if number, ok := led.Get("number"); ok && number.Kind != kNull {
@@ -276,7 +288,7 @@ func Validate(mapping *Value, source string) error {
 		if led, ok := control.Get("led"); ok && led.Truthy() {
 			state, _ := led.Get("state")
 			if !state.IsString() || !ledStates[state.Str] {
-				return fmt.Errorf("%s: led.state must be one of [always mute never recarm shift solo]", where)
+				return fmt.Errorf("%s: led.state must be one of [always momentary mute never recarm selected_pan shift solo]", where)
 			}
 			if t, ok := led.Get("type"); ok && t.Kind != kNull {
 				if !t.IsString() || (t.Str != "note" && t.Str != "cc") {

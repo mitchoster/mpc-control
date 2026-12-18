@@ -5,7 +5,7 @@
   "input": "Launchpad Pro MK3 LPProMK3 MIDI",
   "output": "Launchpad Pro MK3 LPProMK3 MIDI",
   "channel": 0,
-  "comment": "Programmer mode. Measured: top row CC 91-98 (< > session note chord custom sequencer save), left column CC 80..20 step 10 (up down clear duplicate quantise fixed-length play; the record button below them sends nothing), pads notes 11-88, track-select row notes 101-108.",
+  "comment": "Programmer mode. Measured: pads notes 11-88; top row CC 91-98, left column CC 80..10, right column CC 19..89, track select CC 101-108, CTRL row CC 1-8; logo CC 99. pads stay pads (owner decision); the 8x8 pad grid is deliberately not claimed here because clip launch lives in the hand-written Lab/launchpad-clips/LaunchpadClips.lua. The side column is track_solo in this generated mapping because the mapping format cannot launch clip rows.",
   "controls": [
     {
       "id": "nav_left",
@@ -13,7 +13,7 @@
       "numbers": [
         91
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "cursorLeft"
@@ -25,10 +25,58 @@
       "numbers": [
         92
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "cursorRight"
+      }
+    },
+    {
+      "id": "session",
+      "type": "cc",
+      "numbers": [
+        93
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "arrange"
+      }
+    },
+    {
+      "id": "note",
+      "type": "cc",
+      "numbers": [
+        94
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "keyboardControl"
+      }
+    },
+    {
+      "id": "chord",
+      "type": "cc",
+      "numbers": [
+        95
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "chord"
+      }
+    },
+    {
+      "id": "custom",
+      "type": "cc",
+      "numbers": [
+        96
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "stop"
       }
     },
     {
@@ -37,11 +85,27 @@
       "numbers": [
         97
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "sequence"
       }
+    },
+    {
+      "id": "save",
+      "type": "cc",
+      "numbers": [
+        98
+      ],
+      "action": "none"
+    },
+    {
+      "id": "logo",
+      "type": "cc",
+      "numbers": [
+        99
+      ],
+      "action": "none"
     },
     {
       "id": "nav_up",
@@ -49,7 +113,7 @@
       "numbers": [
         80
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "cursorUp"
@@ -61,11 +125,31 @@
       "numbers": [
         70
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "cursorDown"
       }
+    },
+    {
+      "id": "clear",
+      "type": "cc",
+      "numbers": [
+        60
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "erase"
+      }
+    },
+    {
+      "id": "duplicate",
+      "type": "cc",
+      "numbers": [
+        50
+      ],
+      "action": "none"
     },
     {
       "id": "quantise",
@@ -73,10 +157,22 @@
       "numbers": [
         40
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "quantizeApply"
+      }
+    },
+    {
+      "id": "fixed_length",
+      "type": "cc",
+      "numbers": [
+        30
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "fullLevel"
       }
     },
     {
@@ -85,15 +181,27 @@
       "numbers": [
         20
       ],
-      "edge": true,
+      "press_only": true,
       "action": {
         "action": "mpc_press",
         "arg": "playStart"
       }
     },
     {
+      "id": "record",
+      "type": "cc",
+      "numbers": [
+        10
+      ],
+      "press_only": true,
+      "action": {
+        "action": "mpc_press",
+        "arg": "record"
+      }
+    },
+    {
       "id": "track_select",
-      "type": "note",
+      "type": "cc",
       "numbers": [
         101,
         102,
@@ -107,16 +215,34 @@
       "action": "focus_track"
     },
     {
-      "id": "record",
+      "id": "ctrl",
       "type": "cc",
       "numbers": [
-        10
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
-      "edge": true,
-      "action": {
-        "action": "mpc_press",
-        "arg": "record"
-      }
+      "action": "track_mute"
+    },
+    {
+      "id": "side",
+      "type": "cc",
+      "numbers": [
+        19,
+        29,
+        39,
+        49,
+        59,
+        69,
+        79,
+        89
+      ],
+      "action": "track_solo"
     }
   ]
 }

@@ -5,11 +5,11 @@ One table -> both files, so geometry and hotspots cannot drift. Numbers are Nova
 programmer-mode note numbers (verified on the unit, 2026-12-01):
 
   8x8 grid    bottom-left 11, +1 per column, +10 per row (11..18, 21..28, ... 81..88)
-  right col   19, 29, ... 89   (bottom to top)
+  right col   CC 19, 29, ... 89   (bottom to top)
   top row     91..98 (CC), logo 99
   left col    80, 70, ... 10  (CC, top to bottom: up, down, clear, duplicate, quantise,
                               fixed length, play, record)
-  below       90 (CC), 101..108 (notes, track select), 1..8 (notes, CTRL row)
+  below       CC 90, CC 101..108 (track select), CC 1..8 (CTRL row)
 
 Surface model: the editor addresses the surface the way the hardware is built — one mapping
 control per ROW (or column) of eight, with one number per slot, exactly like the C1F's ten
@@ -72,7 +72,7 @@ for row_index in range(8):
     x = GRID_X + 8 * PITCH
     y = GRID_Y + (7 - row_index) * PITCH
     add(f"side-{note}", f"{note}", "side", row_index + 1, x, y,
-        row_numbers=side_numbers, row_label="Right column (19-89)", cls="free")
+        row_numbers=side_numbers, row_label="Right column (CC 19-89)", cls="free")
     side["hotspots"].append(f"side-{note}")
 
 # ---- top row 91..98 + logo 99 -------------------------------------------------------------------
@@ -108,7 +108,7 @@ for i in range(8):
     note = track_numbers[i]
     add(f"bot-{note}", f"TRK {i + 1}", "track_select", i + 1, GRID_X + (i + 1) * PITCH,
         GRID_Y + 8 * PITCH + GUT, row_numbers=track_numbers,
-        row_label="Track select (notes 101-108)", cls="free", fs=9)
+        row_label="Track select (CC 101-108)", cls="free", fs=9)
     bottom["hotspots"].append(f"bot-{note}")
 
 ctrl_numbers = [1 + i for i in range(8)]
@@ -116,7 +116,7 @@ for i in range(8):
     note = ctrl_numbers[i]
     add(f"bot-{note}", str(note), "ctrl", i + 1, GRID_X + (i + 1) * PITCH,
         GRID_Y + 9 * PITCH + 2 * GUT, row_numbers=ctrl_numbers,
-        row_label="CTRL row (notes 1-8)", cls="free")
+        row_label="CTRL row (CC 1-8)", cls="free")
     bottom["hotspots"].append(f"bot-{note}")
 
 WIDTH = GRID_X + 9 * PITCH + 60
@@ -149,7 +149,7 @@ out = pathlib.Path(__file__).resolve().parent.parent
     "viewbox": [0, 0, WIDTH, HEIGHT],
     "note": ("The editor addresses the surface in rows of eight, the way the hardware is built: "
              "pad_row1..8 (notes 11..88), side (19..89), top (CC 91..99), left (CC 80..10), "
-             "track_select (notes 101..108) and ctrl (notes 1..8). Clicking any slot edits its "
+             "track_select (CC 101..108) and ctrl (CC 1..8). Clicking any slot edits its "
              "whole row; a row that is not in the mapping yet is created with all eight numbers "
              "at once."),
     "regions": regions,

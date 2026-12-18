@@ -86,9 +86,9 @@ func TestParseLearnJournalFallbackWithoutTimestamps(t *testing.T) {
 	for i := 0; i < 20; i++ {
 		fmt.Fprintf(&b, "LEARN cc=100 v=%d ch=0\n", 38+10*(i%2))
 	}
-	b.WriteString("LEARN cc=17 v=127 ch=0\n")
+	b.WriteString("LEARN cc=28 v=127 ch=0\n")
 	event, found := ParseLearnJournal(b.String(), referenceClaimed(t))
-	if !found || event.Number != 17 {
+	if !found || event.Number != 28 {
 		t.Fatalf("fallback filter picked %+v found=%v", event, found)
 	}
 }
@@ -260,7 +260,7 @@ func TestLearnRestoresAfterTimeout(t *testing.T) {
 	mapping, salt := learnFixture(t)
 	device := &fakeDevice{snapshots: []string{chatter()}}
 
-	res := Learn(device, mapping, salt, LearnRequest{Control: "mute_cancel", Index: 1}, testLearnOptions(3*time.Second))
+	res := Learn(device, mapping, salt, LearnRequest{Control: "display_auto", Index: 1}, testLearnOptions(3*time.Second))
 	if res.OK {
 		t.Fatalf("a learn without a gesture must not report ok: %+v", res)
 	}

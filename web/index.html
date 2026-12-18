@@ -804,7 +804,7 @@ function panelBody() {
 
   const ledState = ctrl.led && ctrl.led.state ? ctrl.led.state : "none";
   html += '<div class="field"><label>LED state (group)</label><select data-field="led" data-rerender="1">' +
-    ["none", "mute", "solo", "recarm", "shift", "always", "never"]
+    ["none", "mute", "solo", "recarm", "selected_pan", "momentary", "shift", "always", "never"]
       .map(v => '<option value="' + v + '"' + (ledState === v ? " selected" : "") + ">" + v + "</option>").join("") +
     "</select></div>";
   if (ctrl.led) {
